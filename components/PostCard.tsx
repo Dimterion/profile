@@ -1,0 +1,48 @@
+import type { MediumPost } from "@/lib/posts";
+
+type PostCardProps = {
+  post: MediumPost;
+};
+
+export function PostCard({ post }: PostCardProps) {
+  return (
+    <article className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
+      <p className="text-xs text-neutral-600 dark:text-neutral-400">
+        {post.publishedAt}
+      </p>
+
+      <h3 className="mt-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        <a
+          href={post.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="transition-colors hover:text-neutral-600 dark:hover:text-neutral-300"
+        >
+          {post.title}
+        </a>
+      </h3>
+
+      {post.categories.length > 0 ? (
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {post.categories.slice(0, 3).map((category) => (
+            <li
+              key={category}
+              className="rounded-full border border-neutral-200 px-3 py-1 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+            >
+              {category}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <a
+        href={post.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-block text-sm font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100 dark:hover:text-neutral-300"
+      >
+        Read on Medium
+      </a>
+    </article>
+  );
+}

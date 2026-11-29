@@ -1,8 +1,12 @@
+import { PostCard } from "@/components/PostCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { getLatestMediumPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const latestPosts = await getLatestMediumPosts();
+
   return (
     <>
       <header>
@@ -16,7 +20,7 @@ export default function HomePage() {
         </p>
       </header>
 
-      <section id="projects" className="mt-16 scroll-mt-24">
+       <section id="projects" className="mt-16 scroll-mt-24">
         <SectionHeading
           title="Projects"
           description="A selection of web applications and projects I have built."
@@ -35,9 +39,26 @@ export default function HomePage() {
           description="Recent articles published on Medium."
         />
 
-        <p className="text-neutral-600 dark:text-neutral-400">
-          Recent Medium posts will go here.
-        </p>
+        {latestPosts.length > 0 ? (
+          <div className="grid gap-6">
+            {latestPosts.map((post) => (
+              <PostCard key={post.link} post={post} />
+            ))}
+          </div>
+        ) : (
+          <p className="text-neutral-600 dark:text-neutral-400">
+            Recent posts are currently unavailable. You can find my articles on{" "}
+            <a
+              href="https://medium.com/@Dimterion"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              Medium
+            </a>
+            .
+          </p>
+        )}
       </section>
 
       <section id="contact" className="mt-16 scroll-mt-24">
