@@ -1,6 +1,7 @@
 import { PostCard } from "@/components/PostCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ContactForm } from "@/components/ContactForm";
 import { getLatestMediumPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 
@@ -67,9 +68,7 @@ export default async function HomePage() {
           description="Get in touch about a project, question, or opportunity."
         />
 
-        <p className="text-neutral-600 dark:text-neutral-400">
-          Contact form will go here.
-        </p>
+        <ContactForm />
       </section>
     </>
   );
