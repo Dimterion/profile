@@ -21,7 +21,7 @@ export default async function HomePage() {
         </p>
       </header>
 
-       <section id="projects" className="mt-16 scroll-mt-24">
+      <section id="projects" className="mt-16 scroll-mt-24">
         <SectionHeading
           title="Projects"
           description="A selection of web applications and projects I have built."
