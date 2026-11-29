@@ -1,3 +1,4 @@
+import { PostDate } from "@/components/PostDate";
 import type { MediumPost } from "@/lib/posts";
 
 type PostCardProps = {
@@ -8,7 +9,7 @@ export function PostCard({ post }: PostCardProps) {
   return (
     <article className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600">
       <p className="text-xs text-neutral-600 dark:text-neutral-400">
-        {post.publishedAt}
+        <PostDate publishedAt={post.publishedAt} />
       </p>
 
       <h3 className="mt-2 text-lg font-semibold text-neutral-900 dark:text-neutral-100">
