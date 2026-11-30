@@ -55,7 +55,10 @@ export function ContactForm() {
         />
 
         {state.fieldErrors?.name ? (
-          <p id="name-error" className="mt-2 text-sm text-red-600 dark:text-red-400">
+          <p
+            id="name-error"
+            className="mt-2 text-sm text-red-600 dark:text-red-400"
+          >
             {state.fieldErrors.name}
           </p>
         ) : null}
@@ -75,13 +78,18 @@ export function ContactForm() {
           type="email"
           autoComplete="email"
           required
-          aria-describedby={state.fieldErrors?.email ? "email-error" : undefined}
+          aria-describedby={
+            state.fieldErrors?.email ? "email-error" : undefined
+          }
           aria-invalid={Boolean(state.fieldErrors?.email)}
           className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-neutral-900 outline-none focus:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         />
 
         {state.fieldErrors?.email ? (
-          <p id="email-error" className="mt-2 text-sm text-red-600 dark:text-red-400">
+          <p
+            id="email-error"
+            className="mt-2 text-sm text-red-600 dark:text-red-400"
+          >
             {state.fieldErrors.email}
           </p>
         ) : null}
@@ -100,13 +108,18 @@ export function ContactForm() {
           name="message"
           rows={5}
           required
-          aria-describedby={state.fieldErrors?.message ? "message-error" : undefined}
+          aria-describedby={
+            state.fieldErrors?.message ? "message-error" : undefined
+          }
           aria-invalid={Boolean(state.fieldErrors?.message)}
           className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-neutral-900 outline-none focus:border-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
         />
 
         {state.fieldErrors?.message ? (
-          <p id="message-error" className="mt-2 text-sm text-red-600 dark:text-red-400">
+          <p
+            id="message-error"
+            className="mt-2 text-sm text-red-600 dark:text-red-400"
+          >
             {state.fieldErrors.message}
           </p>
         ) : null}
