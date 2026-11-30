@@ -21,7 +21,7 @@ export default async function HomePage() {
         </p>
       </header>
 
-      <section id="projects" className="mt-16 scroll-mt-24">
+      <section id="projects" className="mt-20 scroll-mt-28">
         <SectionHeading
           title="Projects"
           description="A selection of web applications and projects I have built."
@@ -34,7 +34,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="posts" className="mt-16 scroll-mt-24">
+      <section id="posts" className="mt-20 scroll-mt-28">
         <SectionHeading
           title="Latest posts"
           description="Recent articles published on Medium."
@@ -62,7 +62,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section id="contact" className="mt-16 scroll-mt-24">
+      <section id="contact" className="mt-20 scroll-mt-28">
         <SectionHeading
           title="Contact"
           description="Get in touch about a project, question, or opportunity."
