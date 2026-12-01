@@ -1,30 +1,41 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ContactForm } from "@/components/ContactForm";
 import { PostCard } from "@/components/PostCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
-import { ContactForm } from "@/components/ContactForm";
 import { getLatestMediumPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 
-export default async function HomePage() {
+type HomeContentProps = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
+export async function HomeContent({ params }: HomeContentProps) {
+  const { locale } = await params;
+
+  setRequestLocale(locale);
+
+  const t = await getTranslations("HomePage");
   const latestPosts = await getLatestMediumPosts();
 
   return (
     <>
       <header>
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-          Dmitrii
+          {t("name")}
         </h1>
 
         <p className="mt-4 max-w-prose text-neutral-600 dark:text-neutral-400">
-          Developer and technical consultant. I build web applications with
-          React, TypeScript, and Next.js.
+          {t("introduction")}
         </p>
       </header>
 
       <section id="projects" className="mt-20 scroll-mt-28">
         <SectionHeading
-          title="Projects"
-          description="A selection of web applications and projects I have built."
+          title={t("projects.title")}
+          description={t("projects.description")}
         />
 
         <div className="grid gap-6">
@@ -36,8 +47,8 @@ export default async function HomePage() {
 
       <section id="posts" className="mt-20 scroll-mt-28">
         <SectionHeading
-          title="Latest posts"
-          description="Recent articles published on Medium."
+          title={t("posts.title")}
+          description={t("posts.description")}
         />
 
         {latestPosts.length > 0 ? (
@@ -48,7 +59,7 @@ export default async function HomePage() {
           </div>
         ) : (
           <p className="text-neutral-600 dark:text-neutral-400">
-            Recent posts are currently unavailable. You can find my articles on{" "}
+            {t("posts.fallback")}{" "}
             <a
               href="https://medium.com/@Dimterion"
               target="_blank"
@@ -64,8 +75,8 @@ export default async function HomePage() {
 
       <section id="contact" className="mt-20 scroll-mt-28">
         <SectionHeading
-          title="Contact"
-          description="Get in touch about a project, question, or opportunity."
+          title={t("contact.title")}
+          description={t("contact.description")}
         />
 
         <ContactForm />

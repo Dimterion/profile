@@ -1,0 +1,99 @@
+import Image from "next/image";
+import { Project } from "@/lib/projects";
+
+type ProjectDetailsProps = {
+  project: Project;
+};
+
+export function ProjectDetails({ project }: ProjectDetailsProps) {
+  return (
+    <article>
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+          {project.title}
+        </h1>
+
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+          {project.role} · {project.year}
+        </p>
+      </header>
+
+      {project.imageUrl ? (
+        <div className="mt-8 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800">
+          <Image
+            src={project.imageUrl}
+            alt={project.imageAlt ?? project.title}
+            width={1200}
+            height={675}
+            className="h-auto w-full"
+            priority
+          />
+        </div>
+      ) : null}
+
+      <p className="mt-8 max-w-prose text-neutral-600 dark:text-neutral-400">
+        {project.description}
+      </p>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+          Features
+        </h2>
+
+        <ul className="mt-4 space-y-2">
+          {project.features.map((feature) => (
+            <li
+              key={feature}
+              className="text-neutral-600 dark:text-neutral-400"
+            >
+              {feature}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+          Technologies
+        </h2>
+
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {project.technologies.map((technology) => (
+            <li
+              key={technology}
+              className="rounded-full border border-neutral-200 px-3 py-1 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+            >
+              {technology}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {(project.liveUrl || project.repositoryUrl) && (
+        <section className="mt-10 flex flex-wrap gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-500 dark:border-neutral-700 dark:text-neutral-100 dark:hover:border-neutral-500"
+            >
+              View live
+            </a>
+          )}
+
+          {project.repositoryUrl && (
+            <a
+              href={project.repositoryUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-500 dark:border-neutral-700 dark:text-neutral-100 dark:hover:border-neutral-500"
+            >
+              View repository
+            </a>
+          )}
+        </section>
+      )}
+    </article>
+  );
+}

@@ -1,0 +1,34 @@
+{
+  "HomePage": {
+    "name": "Dmitrii",
+    "introduction": "Développeur et consultant technique. Je crée des applications web avec React, TypeScript et Next.js.",
+    "projects": {
+      "title": "Projets",
+      "description": "Une sélection d’applications web et de projets que j’ai réalisés."
+    },
+    "posts": {
+      "title": "Derniers articles",
+      "description": "Articles récents publiés sur Medium.",
+      "fallback": "Les articles récents ne sont actuellement pas disponibles. Vous pouvez retrouver mes articles sur Medium.",
+      "readMore": "Lire sur Medium"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contactez-moi au sujet d’un projet, d’une question ou d’une opportunité."
+    }
+  },
+  "Navigation": {
+    "projects": "Projets",
+    "posts": "Articles",
+    "contact": "Contact",
+    "home": "Dmitrii"
+  },
+  "Footer": {
+    "copyright": "© {year} Dmitrii"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous recherchez n’existe pas ou a peut-être été déplacée.",
+    "backHome": "Retour à l’accueil"
+  }
+}
