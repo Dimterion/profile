@@ -28,7 +28,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} | Dmitrii`,
+    title: project.title,
     description: project.summary,
   };
 }
