@@ -17,6 +17,9 @@
       "description": "Get in touch about a project, question, or opportunity."
     }
   },
+  "ProjectPage": {
+    "backToProjects": "Back to projects"
+  },
   "Navigation": {
     "projects": "Projects",
     "posts": "Posts",

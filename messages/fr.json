@@ -17,6 +17,9 @@
       "description": "Contactez-moi au sujet d’un projet, d’une question ou d’une opportunité."
     }
   },
+  "ProjectPage": {
+    "backToProjects": "Retour aux projets"
+  },
   "Navigation": {
     "projects": "Projets",
     "posts": "Articles",

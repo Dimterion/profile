@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 
 type ProjectDetailsProps = {
   params: Promise<{
@@ -11,6 +13,7 @@ type ProjectDetailsProps = {
 
 export async function ProjectDetails({ params }: ProjectDetailsProps) {
   const { slug } = await params;
+  const t = await getTranslations("ProjectPage");
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
@@ -19,6 +22,12 @@ export async function ProjectDetails({ params }: ProjectDetailsProps) {
 
   return (
     <article>
+      <Link
+        href="/#projects"
+        className="inline-block text-sm font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
+      >
+        ← {t("backToProjects")}
+      </Link>
       <header>
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
           {project.title}
