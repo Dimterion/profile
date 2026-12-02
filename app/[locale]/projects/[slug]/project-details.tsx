@@ -1,11 +1,22 @@
 import Image from "next/image";
-import { Project } from "@/lib/projects";
+import { notFound } from "next/navigation";
+import { projects } from "@/lib/projects";
 
 type ProjectDetailsProps = {
-  project: Project;
+  params: Promise<{
+    locale: string;
+    slug: string;
+  }>;
 };
 
-export function ProjectDetails({ project }: ProjectDetailsProps) {
+export async function ProjectDetails({ params }: ProjectDetailsProps) {
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <article>
       <header>

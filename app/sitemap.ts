@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
+import { getCurrentDate } from "@/lib/current-date";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const lastModified = await getCurrentDate();
   const baseUrl = "https://dimterion.com";
 
   const projectUrls = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
+    lastModified: lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -14,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: lastModified,
       changeFrequency: "weekly" as const,
       priority: 1,
     },

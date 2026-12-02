@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { PostDate } from "@/components/PostDate";
 import type { MediumPost } from "@/lib/posts";
 
@@ -6,6 +7,8 @@ type PostCardProps = {
 };
 
 export function PostCard({ post }: PostCardProps) {
+  const t = useTranslations("HomePage.posts");
+
   return (
     <article className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700">
       <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -42,7 +45,7 @@ export function PostCard({ post }: PostCardProps) {
         rel="noopener noreferrer"
         className="mt-4 inline-block text-sm font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100 dark:hover:text-neutral-300"
       >
-        Read on Medium
+        {t("readMore")}
       </a>
     </article>
   );
