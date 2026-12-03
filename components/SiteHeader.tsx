@@ -1,44 +1,22 @@
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { HomeLink } from "@/components/HomeLink";
+import { HeaderNavigation } from "@/components/HeaderNavigation";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 
 export async function SiteHeader() {
-  const t = await getTranslations("Navigation");
-
   return (
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-        <Link
-          href="/"
-          className="text-sm font-semibold text-neutral-900 dark:text-neutral-100"
-        >
-          {t("home")}
-        </Link>
+      <div className="mx-auto max-w-3xl px-6 py-4">
+        <div className="flex items-center justify-between">
+          <HomeLink />
 
-        <nav className="flex items-center gap-6 text-sm">
-          <Link
-            href="/#projects"
-            className="text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            {t("projects")}
-          </Link>
+          <div className="flex items-center gap-4">
+            <HeaderNavigation className="hidden sm:block" />
 
-          <Link
-            href="/#posts"
-            className="text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            {t("posts")}
-          </Link>
+            <LocaleSwitcher />
+          </div>
+        </div>
 
-          <Link
-            href="/#contact"
-            className="text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-          >
-            {t("contact")}
-          </Link>
-
-          <LocaleSwitcher />
-        </nav>
+        <HeaderNavigation className="mt-3 flex sm:hidden" />
       </div>
     </header>
   );
