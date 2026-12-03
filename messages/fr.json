@@ -24,7 +24,8 @@
     "projects": "Projets",
     "posts": "Articles",
     "contact": "Contact",
-    "home": "Dmitrii"
+    "home": "Dmitrii",
+    "switchLocale": "Changer de langue"
   },
   "Footer": {
     "copyright": "© {year} Dmitrii"

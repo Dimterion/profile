@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 
 export async function SiteHeader() {
   const t = await getTranslations("Navigation");
@@ -35,6 +36,8 @@ export async function SiteHeader() {
           >
             {t("contact")}
           </Link>
+
+          <LocaleSwitcher />
         </nav>
       </div>
     </header>
