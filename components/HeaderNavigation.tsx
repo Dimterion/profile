@@ -26,48 +26,91 @@ type HeaderNavigationProps = {
 export function HeaderNavigation({ className }: HeaderNavigationProps) {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
-  const [visibleSection, setVisibleSection] = useState<string | null>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   const isHomePage = pathname === "/";
-  const activeSection = isHomePage ? visibleSection : null;
 
   useEffect(() => {
     if (!isHomePage) {
       return;
     }
 
-    const sectionElements = sections
-      .map((section) => document.getElementById(section.id))
-      .filter((element): element is HTMLElement => element !== null);
+    function updateActiveSection() {
+      const triggerLine = window.innerHeight * 0.4;
 
-    if (sectionElements.length === 0) {
+      let nextActiveSection: string | null = null;
+
+      for (const section of sections) {
+        const sectionElement = document.getElementById(section.id);
+
+        if (!sectionElement) {
+          continue;
+        }
+
+        const sectionRect = sectionElement.getBoundingClientRect();
+
+        if (sectionRect.top <= triggerLine) {
+          nextActiveSection = section.id;
+        } else {
+          break;
+        }
+      }
+
+      setActiveSection(nextActiveSection);
+    }
+
+    function handleHashChange() {
+      const hash = window.location.hash.replace("#", "");
+
+      if (sections.some((section) => section.id === hash)) {
+        setActiveSection(hash);
+        return;
+      }
+
+      updateActiveSection();
+    }
+
+    updateActiveSection();
+
+    window.addEventListener("scroll", updateActiveSection, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("hashchange", handleHashChange);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, [isHomePage]);
+
+  function handleSectionClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) {
+    if (!isHomePage) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const intersectingSections = entries.filter(
-          (entry) => entry.isIntersecting,
-        );
+    const sectionElement = document.getElementById(sectionId);
 
-        if (intersectingSections.length > 0) {
-          setVisibleSection(intersectingSections[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-96px 0px -55% 0px",
-        threshold: 0,
-      },
-    );
+    if (!sectionElement) {
+      return;
+    }
 
-    sectionElements.forEach((sectionElement) => {
-      observer.observe(sectionElement);
+    event.preventDefault();
+
+    sectionElement.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
     });
 
-    return () => {
-      observer.disconnect();
-    };
-  }, [isHomePage]);
+    window.history.replaceState(null, "", `#${sectionId}`);
+
+    setActiveSection(sectionId);
+  }
 
   return (
     <nav className={className} aria-label={t("home")}>
@@ -79,6 +122,7 @@ export function HeaderNavigation({ className }: HeaderNavigationProps) {
             <li key={section.id}>
               <Link
                 href={`/#${section.id}`}
+                onClick={(event) => handleSectionClick(event, section.id)}
                 aria-current={isActive ? "true" : undefined}
                 className={`transition-colors ${
                   isActive
