@@ -26,19 +26,20 @@ type HeaderNavigationProps = {
 export function HeaderNavigation({ className }: HeaderNavigationProps) {
   const t = useTranslations("Navigation");
   const pathname = usePathname();
-  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [visibleSection, setVisibleSection] = useState<string | null>(null);
 
   const isHomePage = pathname === "/";
+  const activeSection = isHomePage ? visibleSection : null;
 
   useEffect(() => {
     if (!isHomePage) {
       return;
     }
 
-    function updateActiveSection() {
+    function updateVisibleSection() {
       const triggerLine = window.innerHeight * 0.4;
 
-      let nextActiveSection: string | null = null;
+      let nextVisibleSection: string | null = null;
 
       for (const section of sections) {
         const sectionElement = document.getElementById(section.id);
@@ -50,38 +51,38 @@ export function HeaderNavigation({ className }: HeaderNavigationProps) {
         const sectionRect = sectionElement.getBoundingClientRect();
 
         if (sectionRect.top <= triggerLine) {
-          nextActiveSection = section.id;
+          nextVisibleSection = section.id;
         } else {
           break;
         }
       }
 
-      setActiveSection(nextActiveSection);
+      setVisibleSection(nextVisibleSection);
     }
 
     function handleHashChange() {
       const hash = window.location.hash.replace("#", "");
 
       if (sections.some((section) => section.id === hash)) {
-        setActiveSection(hash);
+        setVisibleSection(hash);
         return;
       }
 
-      updateActiveSection();
+      updateVisibleSection();
     }
 
-    updateActiveSection();
+    updateVisibleSection();
 
-    window.addEventListener("scroll", updateActiveSection, {
+    window.addEventListener("scroll", updateVisibleSection, {
       passive: true,
     });
 
-    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("resize", updateVisibleSection);
     window.addEventListener("hashchange", handleHashChange);
 
     return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("scroll", updateVisibleSection);
+      window.removeEventListener("resize", updateVisibleSection);
       window.removeEventListener("hashchange", handleHashChange);
     };
   }, [isHomePage]);
@@ -109,7 +110,7 @@ export function HeaderNavigation({ className }: HeaderNavigationProps) {
 
     window.history.replaceState(null, "", `#${sectionId}`);
 
-    setActiveSection(sectionId);
+    setVisibleSection(sectionId);
   }
 
   return (
