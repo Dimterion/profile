@@ -53,16 +53,14 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className="scroll-smooth" data-scroll-behavior="smooth">
-      <body className="min-h-screen bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
-        <NextIntlClientProvider>
-          <SiteHeader />
+     <>
+    <NextIntlClientProvider>
+      <SiteHeader />
           <main id="top" className="mx-auto max-w-3xl px-6 py-16">
             {children}
           </main>
           <SiteFooter />
         </NextIntlClientProvider>
-      </body>
-    </html>
+  </>
   );
 }

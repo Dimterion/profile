@@ -1,6 +1,7 @@
 import { HomeLink } from "@/components/HomeLink";
 import { HeaderNavigation } from "@/components/HeaderNavigation";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export async function SiteHeader() {
   return (
@@ -12,7 +13,10 @@ export async function SiteHeader() {
           <div className="flex items-center gap-4">
             <HeaderNavigation className="hidden sm:block" />
 
-            <LocaleSwitcher />
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <LocaleSwitcher />
+            </div>
           </div>
         </div>
 

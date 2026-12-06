@@ -25,7 +25,8 @@
     "posts": "Articles",
     "contact": "Contact",
     "home": "Dmitrii",
-    "switchLocale": "Changer de langue"
+    "switchLocale": "Changer de langue",
+    "toggleTheme": "Basculer entre le mode clair et sombre"
   },
   "Footer": {
     "copyright": "© {year} Dmitrii"
