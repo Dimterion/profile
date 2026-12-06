@@ -13,6 +13,13 @@ export function HomeLink() {
     }
 
     event.preventDefault();
+
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + window.location.search,
+    );
+
     window.scrollTo({
       top: 0,
       behavior: "smooth",

@@ -13,10 +13,7 @@ export function LocaleSwitcher() {
   const nextLocaleLabel = nextLocale === "en" ? "EN" : "FR";
 
   function handleSwitch() {
-    const search = window.location.search;
-    const hash = window.location.hash;
-
-    router.replace(`${pathname}${search}${hash}`, {
+    router.replace(pathname, {
       locale: nextLocale,
     });
   }
