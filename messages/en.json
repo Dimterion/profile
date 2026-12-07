@@ -20,6 +20,13 @@
   "ProjectPage": {
     "backToProjects": "Back to projects"
   },
+  "Stories": {
+    "title": "Stories",
+    "description": "Short stories and creative writing.",
+    "readStory": "Read story",
+    "backToStories": "View all stories",
+    "published": "Published"
+  },
   "Navigation": {
     "projects": "Projects",
     "posts": "Posts",
