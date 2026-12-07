@@ -59,6 +59,8 @@ function parseStoryFile(slug: string, fileContent: string): Story | null {
 }
 
 export async function getStories(): Promise<StoryMetadata[]> {
+  "use cache";
+
   const fileNames = await fs.readdir(storiesDirectory);
 
   const stories = await Promise.all(
@@ -87,6 +89,8 @@ export async function getStories(): Promise<StoryMetadata[]> {
 }
 
 export async function getStoryBySlug(slug: string): Promise<Story | null> {
+  "use cache";
+
   if (!isValidSlug(slug)) {
     return null;
   }

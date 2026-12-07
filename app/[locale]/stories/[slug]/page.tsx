@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -16,14 +17,14 @@ type StoryPageProps = {
 export async function generateMetadata({
   params,
 }: StoryPageProps): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { slug } = await params;
   const story = await getStoryBySlug(slug);
 
   if (!story) {
     return {};
   }
 
-  const t = await getTranslations({ locale, namespace: "Stories" });
+  const t = await getTranslations("Stories");
 
   return {
     title: story.metadata.title,
@@ -39,7 +40,24 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function StoryPage({ params }: StoryPageProps) {
+export default function StoryPage({ params }: StoryPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-3xl px-6 py-16">
+          <div className="h-6 w-40 rounded bg-neutral-200 dark:bg-neutral-800" />
+          <div className="mt-8 h-10 w-3/4 rounded bg-neutral-200 dark:bg-neutral-800" />
+          <div className="mt-6 h-4 w-full rounded bg-neutral-200 dark:bg-neutral-800" />
+          <div className="mt-2 h-4 w-5/6 rounded bg-neutral-200 dark:bg-neutral-800" />
+        </div>
+      }
+    >
+      <StoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function StoryContent({ params }: StoryPageProps) {
   const { slug } = await params;
   const story = await getStoryBySlug(slug);
 

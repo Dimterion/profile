@@ -3,17 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getStories } from "@/lib/stories";
 
-type StoriesPageProps = {
-  params: Promise<{
-    locale: string;
-  }>;
-};
-
-export async function generateMetadata({
-  params,
-}: StoriesPageProps): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Stories" });
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Stories");
 
   return {
     title: t("title"),
