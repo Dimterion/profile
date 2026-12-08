@@ -33,6 +33,13 @@
     "backToStories": "View all stories",
     "published": "Published"
   },
+  "Posts": {
+    "title": "Posts",
+    "description": "Articles, notes, and writing.",
+    "readPost": "Read post",
+    "readOnMedium": "Read on Medium",
+    "published": "Published"
+  },
   "Navigation": {
     "projects": "Projects",
     "posts": "Posts",
