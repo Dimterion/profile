@@ -4,7 +4,8 @@
     "introduction": "Développeur et consultant technique. Je crée des applications web avec React, TypeScript et Next.js.",
     "projects": {
       "title": "Projets",
-      "description": "Une sélection d’applications web et de projets que j’ai réalisés."
+      "description": "Une sélection de projets que j’ai réalisés.",
+      "viewAll": "Voir tous les projets"
     },
     "posts": {
       "title": "Derniers articles",
@@ -16,6 +17,11 @@
       "title": "Contact",
       "description": "Contactez-moi au sujet d’un projet, d’une question ou d’une opportunité."
     }
+  },
+  "Projects": {
+    "title": "Projets",
+    "description": "Une collection de projets que j’ai réalisés.",
+    "backToHome": "Retour à l’accueil"
   },
   "ProjectPage": {
     "backToProjects": "Retour aux projets"

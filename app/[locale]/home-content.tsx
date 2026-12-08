@@ -4,7 +4,8 @@ import { PostCard } from "@/components/PostCard";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getLatestMediumPosts } from "@/lib/posts";
-import { projects } from "@/lib/projects";
+import { getLatestProjects } from "@/lib/projects";
+import { Link } from "@/i18n/navigation";
 
 type HomeContentProps = {
   params: Promise<{
@@ -19,6 +20,7 @@ export async function HomeContent({ params }: HomeContentProps) {
 
   const t = await getTranslations("HomePage");
   const latestPosts = await getLatestMediumPosts();
+  const latestProjects = getLatestProjects(3);
 
   return (
     <>
@@ -39,9 +41,19 @@ export async function HomeContent({ params }: HomeContentProps) {
         />
 
         <div className="grid gap-6">
-          {projects.map((project) => (
+          {latestProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
+        </div>
+
+        <div className="mt-8 flex justify-end">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+          >
+            {t("projects.viewAll")}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
