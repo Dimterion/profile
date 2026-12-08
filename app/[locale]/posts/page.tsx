@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getAllPosts } from "@/lib/posts";
+import { getLocalPosts } from "@/lib/posts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Posts");
@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PostsPage() {
   const t = await getTranslations("Posts");
-  const posts = await getAllPosts();
+  const posts = await getLocalPosts();
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
@@ -31,7 +31,7 @@ export default async function PostsPage() {
       <div className="grid gap-6">
         {posts.map((post) => (
           <article
-            key={post.url}
+            key={post.slug}
             className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
           >
             <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
@@ -50,7 +50,7 @@ export default async function PostsPage() {
               </p>
             ) : null}
 
-            {post.tags.length > 0 ? (
+            {post.tags && post.tags.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-2">
                 {post.tags.map((tag) => (
                   <span
@@ -63,25 +63,13 @@ export default async function PostsPage() {
               </div>
             ) : null}
 
-            {post.type === "local" ? (
-              <Link
-                href={post.url}
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
-              >
-                {t("readPost")}
-                <span aria-hidden="true">→</span>
-              </Link>
-            ) : (
-              <a
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
-              >
-                {t("readOnMedium")}
-                <span aria-hidden="true">→</span>
-              </a>
-            )}
+            <Link
+              href={`/posts/${post.slug}`}
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+            >
+              {t("readPost")}
+              <span aria-hidden="true">→</span>
+            </Link>
           </article>
         ))}
       </div>

@@ -3,13 +3,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 
-export type MediumPost = {
-  title: string;
-  link: string;
-  publishedAt: string;
-  categories: string[];
-};
-
 export type LocalPostMetadata = {
   slug: string;
   title: string;
@@ -23,26 +16,6 @@ export type LocalPost = {
   metadata: LocalPostMetadata;
   content: string;
 };
-
-export type PostListItem =
-  | {
-      type: "local";
-      slug: string;
-      title: string;
-      summary?: string;
-      publishedAt?: string;
-      tags: string[];
-      url: string;
-    }
-  | {
-      type: "medium";
-      slug?: undefined;
-      title: string;
-      summary?: undefined;
-      publishedAt: string;
-      tags: string[];
-      url: string;
-    };
 
 const postsDirectory = path.join(process.cwd(), "content", "posts");
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
@@ -137,37 +110,12 @@ export async function getLocalPostBySlug(
   }
 }
 
-export async function getAllPosts(): Promise<PostListItem[]> {
-  const [mediumPosts, localPosts] = await Promise.all([
-    getLatestMediumPosts(),
-    getLocalPosts(),
-  ]);
-
-  const mediumItems: PostListItem[] = mediumPosts.map((post) => ({
-    type: "medium",
-    title: post.title,
-    publishedAt: post.publishedAt,
-    tags: post.categories,
-    url: post.link,
-  }));
-
-  const localItems: PostListItem[] = localPosts.map((post) => ({
-    type: "local",
-    slug: post.slug,
-    title: post.title,
-    summary: post.summary,
-    publishedAt: post.publishedAt,
-    tags: post.tags ?? [],
-    url: `/posts/${post.slug}`,
-  }));
-
-  return [...localItems, ...mediumItems].sort((a, b) => {
-    const firstDate = a.publishedAt ?? "";
-    const secondDate = b.publishedAt ?? "";
-
-    return secondDate.localeCompare(firstDate);
-  });
-}
+export type MediumPost = {
+  title: string;
+  link: string;
+  publishedAt: string;
+  categories: string[];
+};
 
 const MEDIUM_FEED_URL = "https://medium.com/feed/@Dimterion";
 const MAX_POSTS = 3;
