@@ -37,6 +37,11 @@ export function HeaderNavigation({ className }: HeaderNavigationProps) {
     }
 
     function updateVisibleSection() {
+      if (window.scrollY <= 0) {
+        setVisibleSection(null);
+        return;
+      }
+
       const triggerLine = window.innerHeight * 0.4;
 
       let nextVisibleSection: string | null = null;
