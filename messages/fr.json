@@ -18,6 +18,26 @@
       "description": "Contactez-moi au sujet d’un projet, d’une question ou d’une opportunité."
     }
   },
+  "ContactForm": {
+    "name": {
+      "label": "Nom",
+      "required": "Veuillez saisir votre nom."
+    },
+    "email": {
+      "label": "E-mail",
+      "required": "Veuillez saisir votre adresse e-mail.",
+      "invalid": "Veuillez saisir une adresse e-mail valide."
+    },
+    "message": {
+      "label": "Message",
+      "required": "Veuillez saisir un message.",
+      "minLength": "Votre message doit contenir au moins 20 caractères."
+    },
+    "submit": "Envoyer le message",
+    "sending": "Envoi…",
+    "success": "Merci pour votre message. Je vous répondrai bientôt.",
+    "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer."
+  },
   "Projects": {
     "title": "Projets",
     "description": "Une collection de projets que j’ai réalisés.",

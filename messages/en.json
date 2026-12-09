@@ -18,6 +18,26 @@
       "description": "Get in touch about a project, question, or opportunity."
     }
   },
+  "ContactForm": {
+    "name": {
+      "label": "Name",
+      "required": "Please enter your name."
+    },
+    "email": {
+      "label": "Email",
+      "required": "Please enter your email address.",
+      "invalid": "Please enter a valid email address."
+    },
+    "message": {
+      "label": "Message",
+      "required": "Please enter a message.",
+      "minLength": "Your message must be at least 20 characters long."
+    },
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you for your message. I will get back to you soon.",
+    "error": "Your message could not be sent. Please try again."
+  },
   "Projects": {
     "title": "Projects",
     "description": "A collection of projects I have built.",
