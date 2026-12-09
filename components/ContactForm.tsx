@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
@@ -30,6 +30,21 @@ export function ContactForm() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
   const [statusMessage, setStatusMessage] = useState("");
+
+  useEffect(() => {
+  if (status !== "success") {
+    return;
+  }
+
+  const timeoutId = setTimeout(() => {
+    setStatus("idle");
+    setStatusMessage("");
+  }, 5000);
+
+  return () => {
+    clearTimeout(timeoutId);
+  };
+}, [status]);
 
   function validateField(
     field: keyof FormValues,
