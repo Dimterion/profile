@@ -28,38 +28,44 @@ export default async function StoriesPage() {
         </p>
       </header>
 
-      <div className="grid gap-6">
-        {stories.map((story) => (
-          <article
-            key={story.slug}
-            className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
-          >
-            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-              {story.title}
-            </h2>
-
-            {story.summary ? (
-              <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-                {story.summary}
-              </p>
-            ) : null}
-
-            {story.publishedAt ? (
-              <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-500">
-                {t("published")}: {story.publishedAt}
-              </p>
-            ) : null}
-
-            <Link
-              href={`/stories/${story.slug}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+      {stories.length === 0 ? (
+        <p className="text-neutral-600 dark:text-neutral-400">
+          No stories yet.
+        </p>
+      ) : (
+        <div className="grid gap-6">
+          {stories.map((story) => (
+            <article
+              key={story.slug}
+              className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
             >
-              {t("readStory")}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </article>
-        ))}
-      </div>
+              <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                {story.title}
+              </h2>
+
+              {story.summary ? (
+                <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+                  {story.summary}
+                </p>
+              ) : null}
+
+              {story.publishedAt ? (
+                <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-500">
+                  {t("published")}: {story.publishedAt}
+                </p>
+              ) : null}
+
+              <Link
+                href={`/stories/${story.slug}`}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+              >
+                {t("readStory")}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

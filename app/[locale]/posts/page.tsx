@@ -28,51 +28,55 @@ export default async function PostsPage() {
         </p>
       </header>
 
-      <div className="grid gap-6">
-        {posts.map((post) => (
-          <article
-            key={post.slug}
-            className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
-          >
-            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
-              {post.title}
-            </h2>
-
-            {post.summary ? (
-              <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-                {post.summary}
-              </p>
-            ) : null}
-
-            {post.publishedAt ? (
-              <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-500">
-                {t("published")}: {post.publishedAt}
-              </p>
-            ) : null}
-
-            {post.tags && post.tags.length > 0 ? (
-              <div className="mt-4 flex flex-wrap gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-700 dark:text-neutral-400"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-
-            <Link
-              href={`/posts/${post.slug}`}
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+      {posts.length === 0 ? (
+        <p className="text-neutral-600 dark:text-neutral-400">No posts yet.</p>
+      ) : (
+        <div className="grid gap-6">
+          {posts.map((post) => (
+            <article
+              key={post.slug}
+              className="rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600"
             >
-              {t("readPost")}
-              <span aria-hidden="true">→</span>
-            </Link>
-          </article>
-        ))}
-      </div>
+              <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                {post.title}
+              </h2>
+
+              {post.summary ? (
+                <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+                  {post.summary}
+                </p>
+              ) : null}
+
+              {post.publishedAt ? (
+                <p className="mt-4 text-sm text-neutral-500 dark:text-neutral-500">
+                  {t("published")}: {post.publishedAt}
+                </p>
+              ) : null}
+
+              {post.tags && post.tags.length > 0 ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-neutral-200 px-2.5 py-1 text-xs font-medium text-neutral-600 dark:border-neutral-700 dark:text-neutral-400"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+
+              <Link
+                href={`/posts/${post.slug}`}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-neutral-900 transition-colors hover:text-neutral-600 dark:text-neutral-100 dark:hover:text-neutral-400"
+              >
+                {t("readPost")}
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
