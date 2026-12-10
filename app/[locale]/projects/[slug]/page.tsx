@@ -19,9 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: Omit<ProjectPageProps, "children">): Promise<Metadata> {
-  "use cache";
-
+}: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
 
