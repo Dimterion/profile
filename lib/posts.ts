@@ -10,6 +10,7 @@ export type LocalPostMetadata = {
   publishedAt?: string;
   image?: string;
   tags?: string[];
+  draft?: boolean;
 };
 
 export type LocalPost = {
@@ -24,10 +25,32 @@ function isValidSlug(slug: string) {
   return /^[a-z0-9-]+$/.test(slug);
 }
 
-function parsePostFile(
-  slug: string,
-  fileContent: string,
-): LocalPost | null {
+function isPublished(
+  metadata: LocalPostMetadata,
+  includeDrafts = false,
+): boolean {
+  if (metadata.draft && !includeDrafts) {
+    return false;
+  }
+
+  if (!metadata.publishedAt) {
+    return true;
+  }
+
+  const publishedTime = Date.parse(metadata.publishedAt);
+
+  if (Number.isNaN(publishedTime)) {
+    console.warn(
+      `Post "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}"`,
+    );
+
+    return false;
+  }
+
+  return publishedTime <= Date.now();
+}
+
+function parsePostFile(slug: string, fileContent: string): LocalPost | null {
   const frontMatterMatch = fileContent.match(frontMatterPattern);
 
   if (!frontMatterMatch) {
@@ -56,6 +79,7 @@ function parsePostFile(
       tags: Array.isArray(data.tags)
         ? data.tags.filter((tag): tag is string => typeof tag === "string")
         : undefined,
+      draft: data.draft === true,
     },
     content,
   };
@@ -103,8 +127,17 @@ export async function getLocalPostBySlug(
   try {
     const filePath = path.join(postsDirectory, `${slug}.md`);
     const fileContent = await fs.readFile(filePath, "utf8");
+    const post = parsePostFile(slug, fileContent);
 
-    return parsePostFile(slug, fileContent);
+    if (!post) {
+      return null;
+    }
+
+    if (!isPublished(post.metadata)) {
+      return null;
+    }
+
+    return post;
   } catch {
     return null;
   }
