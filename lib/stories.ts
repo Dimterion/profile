@@ -13,6 +13,7 @@ export type StoryMetadata = {
   publishedAt?: string;
   image?: string;
   tags?: string[];
+  draft?: boolean;
 };
 
 export type Story = {
@@ -22,6 +23,28 @@ export type Story = {
 
 function isValidSlug(slug: string) {
   return /^[a-z0-9-]+$/.test(slug);
+}
+
+function isPublished(metadata: StoryMetadata, includeDrafts = false): boolean {
+  if (metadata.draft && !includeDrafts) {
+    return false;
+  }
+
+  if (!metadata.publishedAt) {
+    return true;
+  }
+
+  const publishedTime = Date.parse(metadata.publishedAt);
+
+  if (Number.isNaN(publishedTime)) {
+    console.warn(
+      `Story "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}"`,
+    );
+
+    return false;
+  }
+
+  return publishedTime <= Date.now();
 }
 
 function parseStoryFile(slug: string, fileContent: string): Story | null {
@@ -53,6 +76,7 @@ function parseStoryFile(slug: string, fileContent: string): Story | null {
       tags: Array.isArray(data.tags)
         ? data.tags.filter((tag): tag is string => typeof tag === "string")
         : undefined,
+      draft: data.draft === true,
     },
     content,
   };
@@ -98,8 +122,17 @@ export async function getStoryBySlug(slug: string): Promise<Story | null> {
   try {
     const filePath = path.join(storiesDirectory, `${slug}.md`);
     const fileContent = await fs.readFile(filePath, "utf8");
+    const story = parseStoryFile(slug, fileContent);
 
-    return parseStoryFile(slug, fileContent);
+    if (!story) {
+      return null;
+    }
+
+    if (!isPublished(story.metadata)) {
+      return null;
+    }
+
+    return story;
   } catch {
     return null;
   }
