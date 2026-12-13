@@ -6,6 +6,20 @@ const storiesDirectory = path.join(process.cwd(), "content", "stories");
 
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
+const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidIsoDate(value: string): boolean {
+  if (!isoDatePattern.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00Z`);
+
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
+
 export type StoryMetadata = {
   slug: string;
   title: string;
@@ -26,6 +40,14 @@ function isValidSlug(slug: string) {
 }
 
 function isPublished(metadata: StoryMetadata, includeDrafts = false): boolean {
+  if (metadata.publishedAt && !isValidIsoDate(metadata.publishedAt)) {
+    console.warn(
+      `Story "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}". Expected YYYY-MM-DD.`,
+    );
+
+    return false;
+  }
+
   if (metadata.draft && !includeDrafts) {
     return false;
   }
@@ -34,15 +56,7 @@ function isPublished(metadata: StoryMetadata, includeDrafts = false): boolean {
     return true;
   }
 
-  const publishedTime = Date.parse(metadata.publishedAt);
-
-  if (Number.isNaN(publishedTime)) {
-    console.warn(
-      `Story "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}"`,
-    );
-
-    return false;
-  }
+  const publishedTime = Date.parse(`${metadata.publishedAt}T00:00:00Z`);
 
   return publishedTime <= Date.now();
 }
@@ -51,6 +65,10 @@ function parseStoryFile(slug: string, fileContent: string): Story | null {
   const frontMatterMatch = fileContent.match(frontMatterPattern);
 
   if (!frontMatterMatch) {
+    console.warn(
+      `Story "${slug}" is missing front matter. Expected a YAML block between --- markers.`,
+    );
+
     return null;
   }
 
@@ -59,6 +77,14 @@ function parseStoryFile(slug: string, fileContent: string): Story | null {
   try {
     data = parse(frontMatterMatch[1]) as Record<string, unknown>;
   } catch {
+    console.warn(`Story "${slug}" has invalid YAML front matter.`);
+
+    return null;
+  }
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    console.warn(`Story "${slug}" has empty or invalid front matter.`);
+
     return null;
   }
 
@@ -92,6 +118,15 @@ export async function getStories(): Promise<StoryMetadata[]> {
       .filter((fileName) => fileName.endsWith(".md"))
       .map(async (fileName) => {
         const slug = fileName.replace(/\.md$/, "");
+
+        if (!isValidSlug(slug)) {
+          console.warn(
+            `Skipping story file "${fileName}": slug must contain only lowercase letters, numbers, and hyphens.`,
+          );
+
+          return null;
+        }
+
         const story = await getStoryBySlug(slug);
 
         if (!story) {
