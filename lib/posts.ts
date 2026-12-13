@@ -19,7 +19,22 @@ export type LocalPost = {
 };
 
 const postsDirectory = path.join(process.cwd(), "content", "posts");
+
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+
+const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidIsoDate(value: string): boolean {
+  if (!isoDatePattern.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00Z`);
+
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
 
 function isValidSlug(slug: string) {
   return /^[a-z0-9-]+$/.test(slug);
@@ -29,6 +44,14 @@ function isPublished(
   metadata: LocalPostMetadata,
   includeDrafts = false,
 ): boolean {
+  if (metadata.publishedAt && !isValidIsoDate(metadata.publishedAt)) {
+    console.warn(
+      `Post "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}". Expected YYYY-MM-DD.`,
+    );
+
+    return false;
+  }
+
   if (metadata.draft && !includeDrafts) {
     return false;
   }
@@ -37,15 +60,7 @@ function isPublished(
     return true;
   }
 
-  const publishedTime = Date.parse(metadata.publishedAt);
-
-  if (Number.isNaN(publishedTime)) {
-    console.warn(
-      `Post "${metadata.slug}" has an invalid publishedAt date: "${metadata.publishedAt}"`,
-    );
-
-    return false;
-  }
+  const publishedTime = Date.parse(`${metadata.publishedAt}T00:00:00Z`);
 
   return publishedTime <= Date.now();
 }
@@ -54,6 +69,10 @@ function parsePostFile(slug: string, fileContent: string): LocalPost | null {
   const frontMatterMatch = fileContent.match(frontMatterPattern);
 
   if (!frontMatterMatch) {
+    console.warn(
+      `Post "${slug}" is missing front matter. Expected a YAML block between --- markers.`,
+    );
+
     return null;
   }
 
@@ -62,6 +81,14 @@ function parsePostFile(slug: string, fileContent: string): LocalPost | null {
   try {
     data = parse(frontMatterMatch[1]) as Record<string, unknown>;
   } catch {
+    console.warn(`Post "${slug}" has invalid YAML front matter.`);
+
+    return null;
+  }
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    console.warn(`Post "${slug}" has empty or invalid front matter.`);
+
     return null;
   }
 
@@ -95,6 +122,15 @@ export async function getLocalPosts(): Promise<LocalPostMetadata[]> {
       .filter((fileName) => fileName.endsWith(".md"))
       .map(async (fileName) => {
         const slug = fileName.replace(/\.md$/, "");
+
+        if (!isValidSlug(slug)) {
+          console.warn(
+            `Skipping post file "${fileName}": slug must contain only lowercase letters, numbers, and hyphens.`,
+          );
+
+          return null;
+        }
+
         const post = await getLocalPostBySlug(slug);
 
         if (!post) {
