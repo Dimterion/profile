@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -17,8 +18,8 @@ type StoryPageProps = {
 export async function generateMetadata({
   params,
 }: StoryPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const story = await getStoryBySlug(slug);
+  const { locale, slug } = await params;
+  const story = await getStoryBySlug(locale, slug);
 
   if (!story) {
     return {};
@@ -33,11 +34,14 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const stories = await getStories();
+  const stories = await getStories("en");
 
-  return stories.map((story) => ({
-    slug: story.slug,
-  }));
+  return routing.locales.flatMap((locale) =>
+    stories.map((story) => ({
+      locale,
+      slug: story.slug,
+    })),
+  );
 }
 
 export default function StoryPage({ params }: StoryPageProps) {
@@ -58,8 +62,8 @@ export default function StoryPage({ params }: StoryPageProps) {
 }
 
 async function StoryContent({ params }: StoryPageProps) {
-  const { slug } = await params;
-  const story = await getStoryBySlug(slug);
+  const { locale, slug } = await params;
+  const story = await getStoryBySlug(locale, slug);
 
   if (!story) {
     notFound();

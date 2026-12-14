@@ -3,6 +3,45 @@ import path from "node:path";
 import { parse } from "yaml";
 
 const storiesDirectory = path.join(process.cwd(), "content", "stories");
+const defaultLocale = "en";
+
+import { routing } from "@/i18n/routing";
+
+function resolveLocale(locale: string): string {
+  return routing.locales.includes(locale as (typeof routing.locales)[number])
+    ? locale
+    : defaultLocale;
+}
+
+async function readStoryFile(
+  locale: string,
+  slug: string,
+): Promise<Story | null> {
+  const filePath = path.join(storiesDirectory, locale, `${slug}.md`);
+
+  try {
+    const fileContent = await fs.readFile(filePath, "utf8");
+    const story = parseStoryFile(slug, fileContent);
+
+    if (!story) {
+      return null;
+    }
+
+    if (!isPublished(story.metadata)) {
+      return null;
+    }
+
+    return story;
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+
+    if (locale !== defaultLocale && code === "ENOENT") {
+      return readStoryFile(defaultLocale, slug);
+    }
+
+    return null;
+  }
+}
 
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
@@ -108,10 +147,13 @@ function parseStoryFile(slug: string, fileContent: string): Story | null {
   };
 }
 
-export async function getStories(): Promise<StoryMetadata[]> {
+export async function getStories(locale: string): Promise<StoryMetadata[]> {
   "use cache";
 
-  const fileNames = await fs.readdir(storiesDirectory);
+  const activeLocale = resolveLocale(locale);
+  const fileNames = await fs.readdir(
+    path.join(storiesDirectory, defaultLocale),
+  );
 
   const stories = await Promise.all(
     fileNames
@@ -127,7 +169,7 @@ export async function getStories(): Promise<StoryMetadata[]> {
           return null;
         }
 
-        const story = await getStoryBySlug(slug);
+        const story = await getStoryBySlug(activeLocale, slug);
 
         if (!story) {
           return null;
@@ -147,28 +189,15 @@ export async function getStories(): Promise<StoryMetadata[]> {
     });
 }
 
-export async function getStoryBySlug(slug: string): Promise<Story | null> {
+export async function getStoryBySlug(
+  locale: string,
+  slug: string,
+): Promise<Story | null> {
   "use cache";
 
   if (!isValidSlug(slug)) {
     return null;
   }
 
-  try {
-    const filePath = path.join(storiesDirectory, `${slug}.md`);
-    const fileContent = await fs.readFile(filePath, "utf8");
-    const story = parseStoryFile(slug, fileContent);
-
-    if (!story) {
-      return null;
-    }
-
-    if (!isPublished(story.metadata)) {
-      return null;
-    }
-
-    return story;
-  } catch {
-    return null;
-  }
+  return readStoryFile(resolveLocale(locale), slug);
 }
