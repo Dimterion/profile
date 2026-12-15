@@ -145,7 +145,8 @@ function localizeProject(project: Project, locale: string): Project {
     return project;
   }
 
-  const { translations, ...base } = project;
+  const base = { ...project };
+  delete base.translations;
 
   return {
     ...base,
