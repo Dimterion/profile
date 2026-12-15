@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProjectDetails } from "./project-details";
-import { projects } from "@/lib/projects";
+import { getProjectBySlug, projects } from "@/lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -20,8 +20,8 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const project = projects.find((item) => item.slug === slug);
+  const { locale, slug } = await params;
+  const project = getProjectBySlug(locale, slug);
 
   if (!project) {
     notFound();

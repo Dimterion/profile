@@ -138,8 +138,34 @@ export const projects: Project[] = [
   },
 ];
 
-export function getLatestProjects(limit = 3): Project[] {
-  return [...projects]
+function localizeProject(project: Project, locale: string): Project {
+  const translation = project.translations?.[locale];
+
+  if (!translation) {
+    return project;
+  }
+
+  const { translations, ...base } = project;
+
+  return {
+    ...base,
+    ...translation,
+  };
+}
+
+export function getProjects(locale: string): Project[] {
+  return projects.map((project) => localizeProject(project, locale));
+}
+
+export function getProjectBySlug(
+  locale: string,
+  slug: string,
+): Project | undefined {
+  return getProjects(locale).find((project) => project.slug === slug);
+}
+
+export function getLatestProjects(locale: string, limit = 3): Project[] {
+  return getProjects(locale)
     .sort((a, b) => b.year.localeCompare(a.year))
     .slice(0, limit);
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { projects } from "@/lib/projects";
+import { getProjectBySlug } from "@/lib/projects";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
@@ -12,9 +12,9 @@ type ProjectDetailsProps = {
 };
 
 export async function ProjectDetails({ params }: ProjectDetailsProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  const project = getProjectBySlug(locale, slug);
   const t = await getTranslations("ProjectPage");
-  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();

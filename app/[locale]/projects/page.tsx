@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ProjectCard } from "@/components/ProjectCard";
-import { projects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects";
+
+type ProjectsPageProps = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Projects");
@@ -13,8 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ProjectsPage() {
+export default async function ProjectsPage({ params }: ProjectsPageProps) {
+  const { locale } = await params;
   const t = await getTranslations("Projects");
+  const projects = getProjects(locale);
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">
