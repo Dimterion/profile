@@ -51,13 +51,15 @@
     "description": "Histoires courtes et écrits créatifs.",
     "readStory": "Lire l’histoire",
     "backToStories": "Voir toutes les histoires",
-    "published": "Publié"
+    "published": "Publié",
+    "empty": "Aucune histoire pour le moment."
   },
   "Posts": {
     "title": "Articles",
     "description": "Articles, notes et écrits.",
     "readPost": "Lire l’article",
-    "published": "Publié"
+    "published": "Publié",
+    "empty": "Aucun article pour le moment."
   },
   "Navigation": {
     "projects": "Projets",

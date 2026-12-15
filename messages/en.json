@@ -51,13 +51,15 @@
     "description": "Short stories and creative writing.",
     "readStory": "Read story",
     "backToStories": "View all stories",
-    "published": "Published"
+    "published": "Published",
+    "empty": "No stories yet."
   },
   "Posts": {
-    "title": "Posts",
-    "description": "Articles, notes, and writing.",
-    "readPost": "Read post",
-    "published": "Published"
+    "title": "Articles",
+    "description": "Articles, notes et écrits.",
+    "readPost": "Lire l’article",
+    "published": "Publié",
+    "empty": "Aucun article pour le moment."
   },
   "Navigation": {
     "projects": "Projects",
