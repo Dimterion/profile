@@ -32,19 +32,19 @@ export function ContactForm() {
   const [statusMessage, setStatusMessage] = useState("");
 
   useEffect(() => {
-  if (status !== "success") {
-    return;
-  }
+    if (status !== "success") {
+      return;
+    }
 
-  const timeoutId = setTimeout(() => {
-    setStatus("idle");
-    setStatusMessage("");
-  }, 5000);
+    const timeoutId = setTimeout(() => {
+      setStatus("idle");
+      setStatusMessage("");
+    }, 5000);
 
-  return () => {
-    clearTimeout(timeoutId);
-  };
-}, [status]);
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [status]);
 
   function validateField(
     field: keyof FormValues,

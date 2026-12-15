@@ -1,11 +1,11 @@
 ---
-title: "Example FR post"
-summary: "A short description of the post."
+title: "Exemple de publication"
+summary: "Une brève description de la publication."
 publishedAt: "2026-12-08"
 tags:
   - Web development
 ---
 
-# Example post
+# Exemple de publication
 
-This is a local Markdown post.
+Il s’agit d’une publication Markdown locale.

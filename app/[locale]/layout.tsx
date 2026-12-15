@@ -53,14 +53,14 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-     <>
-    <NextIntlClientProvider>
-      <SiteHeader />
-          <main id="top" className="mx-auto max-w-3xl px-6 py-16">
-            {children}
-          </main>
-          <SiteFooter />
-        </NextIntlClientProvider>
-  </>
+    <>
+      <NextIntlClientProvider>
+        <SiteHeader />
+        <main id="top" className="mx-auto max-w-3xl px-6 py-16">
+          {children}
+        </main>
+        <SiteFooter />
+      </NextIntlClientProvider>
+    </>
   );
 }

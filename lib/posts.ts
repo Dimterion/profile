@@ -23,9 +23,7 @@ const postsDirectory = path.join(process.cwd(), "content", "posts");
 const defaultLocale = "en";
 
 function resolveLocale(locale: string): string {
-  return routing.locales.includes(
-    locale as (typeof routing.locales)[number],
-  )
+  return routing.locales.includes(locale as (typeof routing.locales)[number])
     ? locale
     : defaultLocale;
 }
@@ -158,9 +156,7 @@ export async function getLocalPosts(
   "use cache";
 
   const activeLocale = resolveLocale(locale);
-  const fileNames = await fs.readdir(
-    path.join(postsDirectory, defaultLocale),
-  );
+  const fileNames = await fs.readdir(path.join(postsDirectory, defaultLocale));
 
   const posts = await Promise.all(
     fileNames
