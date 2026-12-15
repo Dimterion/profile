@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getLocalPosts, getLocalPostBySlug } from "@/lib/posts";
+import { routing } from "@/i18n/routing";
 
 type PostPageProps = {
   params: Promise<{
@@ -17,8 +18,8 @@ type PostPageProps = {
 export async function generateMetadata({
   params,
 }: PostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = await getLocalPostBySlug(slug);
+  const { locale, slug } = await params;
+  const post = await getLocalPostBySlug(locale, slug);
 
   if (!post) {
     return {};
@@ -33,11 +34,14 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const posts = await getLocalPosts();
+  const posts = await getLocalPosts("en");
 
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return routing.locales.flatMap((locale) =>
+    posts.map((post) => ({
+      locale,
+      slug: post.slug,
+    })),
+  );
 }
 
 export default function PostPage({ params }: PostPageProps) {
@@ -57,8 +61,8 @@ export default function PostPage({ params }: PostPageProps) {
 }
 
 async function PostContent({ params }: PostPageProps) {
-  const { slug } = await params;
-  const post = await getLocalPostBySlug(slug);
+  const { locale, slug } = await params;
+  const post = await getLocalPostBySlug(locale, slug);
 
   if (!post) {
     notFound();

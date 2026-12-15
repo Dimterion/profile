@@ -3,6 +3,12 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getLocalPosts } from "@/lib/posts";
 
+type PostsPageProps = {
+  params: Promise<{
+    locale: string;
+  }>;
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Posts");
 
@@ -12,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function PostsPage() {
-  const t = await getTranslations("Posts");
-  const posts = await getLocalPosts();
+export default async function PostsPage({ params }: PostsPageProps) {
+  const { locale } = await params;
+  const posts = await getLocalPosts(locale);
 
   return (
     <section className="mx-auto max-w-3xl px-6 py-16">

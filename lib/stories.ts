@@ -1,11 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
+import { routing } from "@/i18n/routing";
 
 const storiesDirectory = path.join(process.cwd(), "content", "stories");
 const defaultLocale = "en";
-
-import { routing } from "@/i18n/routing";
 
 function resolveLocale(locale: string): string {
   return routing.locales.includes(locale as (typeof routing.locales)[number])

@@ -2,6 +2,7 @@ import { XMLParser } from "fast-xml-parser";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
+import { routing } from "@/i18n/routing";
 
 export type LocalPostMetadata = {
   slug: string;
@@ -19,6 +20,45 @@ export type LocalPost = {
 };
 
 const postsDirectory = path.join(process.cwd(), "content", "posts");
+const defaultLocale = "en";
+
+function resolveLocale(locale: string): string {
+  return routing.locales.includes(
+    locale as (typeof routing.locales)[number],
+  )
+    ? locale
+    : defaultLocale;
+}
+
+async function readPostFile(
+  locale: string,
+  slug: string,
+): Promise<LocalPost | null> {
+  const filePath = path.join(postsDirectory, locale, `${slug}.md`);
+
+  try {
+    const fileContent = await fs.readFile(filePath, "utf8");
+    const post = parsePostFile(slug, fileContent);
+
+    if (!post) {
+      return null;
+    }
+
+    if (!isPublished(post.metadata)) {
+      return null;
+    }
+
+    return post;
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+
+    if (locale !== defaultLocale && code === "ENOENT") {
+      return readPostFile(defaultLocale, slug);
+    }
+
+    return null;
+  }
+}
 
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
@@ -112,10 +152,15 @@ function parsePostFile(slug: string, fileContent: string): LocalPost | null {
   };
 }
 
-export async function getLocalPosts(): Promise<LocalPostMetadata[]> {
+export async function getLocalPosts(
+  locale: string,
+): Promise<LocalPostMetadata[]> {
   "use cache";
 
-  const fileNames = await fs.readdir(postsDirectory);
+  const activeLocale = resolveLocale(locale);
+  const fileNames = await fs.readdir(
+    path.join(postsDirectory, defaultLocale),
+  );
 
   const posts = await Promise.all(
     fileNames
@@ -131,7 +176,7 @@ export async function getLocalPosts(): Promise<LocalPostMetadata[]> {
           return null;
         }
 
-        const post = await getLocalPostBySlug(slug);
+        const post = await getLocalPostBySlug(activeLocale, slug);
 
         if (!post) {
           return null;
@@ -152,6 +197,7 @@ export async function getLocalPosts(): Promise<LocalPostMetadata[]> {
 }
 
 export async function getLocalPostBySlug(
+  locale: string,
   slug: string,
 ): Promise<LocalPost | null> {
   "use cache";
@@ -160,23 +206,7 @@ export async function getLocalPostBySlug(
     return null;
   }
 
-  try {
-    const filePath = path.join(postsDirectory, `${slug}.md`);
-    const fileContent = await fs.readFile(filePath, "utf8");
-    const post = parsePostFile(slug, fileContent);
-
-    if (!post) {
-      return null;
-    }
-
-    if (!isPublished(post.metadata)) {
-      return null;
-    }
-
-    return post;
-  } catch {
-    return null;
-  }
+  return readPostFile(resolveLocale(locale), slug);
 }
 
 export type MediumPost = {

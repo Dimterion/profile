@@ -11,6 +11,16 @@ export type Project = {
   imageAlt?: string;
   liveUrl?: string;
   repositoryUrl?: string;
+  translations?: Record<string, ProjectTranslation>;
+};
+
+export type ProjectTranslation = {
+  title?: string;
+  summary?: string;
+  description?: string;
+  role?: string;
+  features?: string[];
+  imageAlt?: string;
 };
 
 export const projects: Project[] = [
@@ -33,6 +43,22 @@ export const projects: Project[] = [
     imageAlt: "Screenshot of the Example Project interface",
     liveUrl: "https://example.com",
     repositoryUrl: "https://github.com/Dimterion/profile",
+    translations: {
+      fr: {
+        title: "Projet exemple 1",
+        summary:
+          "Une courte description du projet, de son objectif et du problème qu'il résout.",
+        description:
+          "Une explication plus longue : ce que fait le projet, pourquoi il a été construit, le principal défi et le résultat.",
+        role: "Développement frontend",
+        features: [
+          "Interface utilisateur responsive",
+          "Architecture basée sur des composants",
+          "Navigation et formulaires accessibles",
+        ],
+        imageAlt: "Capture d'écran de l'interface du projet exemple",
+      },
+    },
   },
   {
     slug: "example-project-2",
@@ -53,6 +79,22 @@ export const projects: Project[] = [
     imageAlt: "Screenshot of the Example Project interface",
     liveUrl: "https://example.com",
     repositoryUrl: "https://github.com/Dimterion/profile",
+    translations: {
+      fr: {
+        title: "Projet exemple 2",
+        summary:
+          "Une courte description du projet, de son objectif et du problème qu'il résout.",
+        description:
+          "Une explication plus longue : ce que fait le projet, pourquoi il a été construit, le principal défi et le résultat.",
+        role: "Développement frontend",
+        features: [
+          "Interface utilisateur responsive",
+          "Architecture basée sur des composants",
+          "Navigation et formulaires accessibles",
+        ],
+        imageAlt: "Capture d'écran de l'interface du projet exemple",
+      },
+    },
   },
   {
     slug: "example-project-3",
