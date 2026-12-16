@@ -24,6 +24,7 @@ Profile site.
 - Blog pages with various blog posts
 - Contact form with additional email link
 - Dark/light mode
+- Localization support
 
 ## <a id="tech-stack"></a>⚙️ Tech Stack
 

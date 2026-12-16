@@ -24,7 +24,7 @@ export async function ProjectDetails({ params }: ProjectDetailsProps) {
     <article>
       <Link
         href="/#projects"
-        className="inline-block text-sm font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
+        className="mb-2 inline-block text-sm font-medium text-neutral-600 underline-offset-4 transition-colors hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
       >
         ← {t("backToProjects")}
       </Link>
