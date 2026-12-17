@@ -20,7 +20,7 @@ export async function SiteHeader() {
           </div>
         </div>
 
-        <HeaderNavigation className="mt-3 flex sm:hidden" />
+        <HeaderNavigation className="mt-3 flex justify-center sm:hidden" />
       </div>
     </header>
   );

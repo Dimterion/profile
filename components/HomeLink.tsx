@@ -30,7 +30,7 @@ export function HomeLink() {
     <Link
       href="/"
       onClick={handleClick}
-      className="text-sm font-semibold text-neutral-900 dark:text-neutral-100"
+      className="text-lg font-semibold text-neutral-900 dark:text-neutral-100"
     >
       {t("home")}
     </Link>

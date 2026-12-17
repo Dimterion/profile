@@ -5,7 +5,6 @@ import { setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { routing } from "@/i18n/routing";
-import "../globals.css";
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
