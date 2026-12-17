@@ -55,11 +55,11 @@
     "empty": "No stories yet."
   },
   "Posts": {
-    "title": "Articles",
-    "description": "Articles, notes et écrits.",
-    "readPost": "Lire l’article",
-    "published": "Publié",
-    "empty": "Aucun article pour le moment."
+    "title": "Posts",
+    "description": "Articles, notes, and writing.",
+    "readPost": "Read post",
+    "published": "Published",
+    "empty": "No posts yet."
   },
   "Navigation": {
     "projects": "Projects",
