@@ -26,7 +26,7 @@ export async function HomeContent({ params }: HomeContentProps) {
 
   return (
     <>
-      <header className="flex items-center gap-4">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <Image
           src={profileImg}
           alt="Profile image"
