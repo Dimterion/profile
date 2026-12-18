@@ -44,7 +44,11 @@
     "backToHome": "Back to home"
   },
   "ProjectPage": {
-    "backToProjects": "Back to projects"
+    "backToProjects": "Back to projects",
+    "features": "Features",
+    "technologies": "Technologies",
+    "link": "View live",
+    "repo": "View repository"
   },
   "Stories": {
     "title": "Stories",
