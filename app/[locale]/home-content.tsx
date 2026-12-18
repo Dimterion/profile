@@ -6,6 +6,8 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { getLatestMediumPosts } from "@/lib/posts";
 import { getLatestProjects } from "@/lib/projects";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
+import profileImg from "@/public/images/profile_img.jpg";
 
 type HomeContentProps = {
   params: Promise<{
@@ -24,14 +26,23 @@ export async function HomeContent({ params }: HomeContentProps) {
 
   return (
     <>
-      <header>
-        <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-          {t("name")}
-        </h1>
+      <header className="flex items-center gap-4">
+        <Image
+          src={profileImg}
+          alt="Profile image"
+          width={150}
+          height={150}
+          className="rounded-lg"
+        />
 
-        <p className="mt-4 max-w-prose text-neutral-600 dark:text-neutral-400">
-          {t("introduction")}
-        </p>
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+            {t("name")}
+          </h1>{" "}
+          <p className="mt-4 max-w-prose text-neutral-600 dark:text-neutral-400">
+            {t("introduction")}
+          </p>
+        </div>
       </header>
 
       <section id="projects" className="mt-20 scroll-mt-28">
