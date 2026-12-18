@@ -48,7 +48,7 @@ export default function PostPage({ params }: PostPageProps) {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-3xl px-6 py-16">
+        <div>
           <div className="h-6 w-40 rounded bg-neutral-200 dark:bg-neutral-800" />
           <div className="mt-8 h-10 w-3/4 rounded bg-neutral-200 dark:bg-neutral-800" />
           <div className="mt-6 h-4 w-full rounded bg-neutral-200 dark:bg-neutral-800" />
@@ -72,7 +72,7 @@ async function PostContent({ params }: PostPageProps) {
   const { metadata, content } = post;
 
   return (
-    <article className="mx-auto max-w-3xl px-6 py-16">
+    <article>
       <Link
         href="/posts"
         className="inline-flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"

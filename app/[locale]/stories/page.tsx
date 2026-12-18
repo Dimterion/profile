@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function StoriesPage({ params }: StoriesPageProps) {
   return (
-    <section className="mx-auto max-w-3xl px-6 py-16">
+    <section>
       <StoriesHeader />
 
       <Suspense fallback={<StoriesListSkeleton />}>
