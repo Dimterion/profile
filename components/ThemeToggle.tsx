@@ -10,6 +10,21 @@ export function ThemeToggle() {
     const isDarkMode = rootElement.classList.contains("dark");
     const nextIsDarkMode = !isDarkMode;
 
+    rootElement.classList.add("theme-changing");
+    rootElement.classList.toggle("dark", nextIsDarkMode);
+
+    try {
+      localStorage.setItem("theme", nextIsDarkMode ? "dark" : "light");
+    } catch {
+      console.log("Local storage unavailable.");
+    }
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        rootElement.classList.remove("theme-changing");
+      });
+    });
+
     rootElement.classList.toggle("dark", nextIsDarkMode);
 
     try {

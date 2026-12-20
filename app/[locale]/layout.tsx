@@ -5,6 +5,8 @@ import { setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { routing } from "@/i18n/routing";
+import { ThemeInitializer } from "@/components/ThemeInitializer";
+import "../globals.css";
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -52,14 +54,22 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <>
-      <NextIntlClientProvider>
-        <SiteHeader />
-        <main id="top" className="mx-auto max-w-3xl px-6 py-16">
-          {children}
-        </main>
-        <SiteFooter />
-      </NextIntlClientProvider>
-    </>
+    <html
+      lang={locale}
+      suppressHydrationWarning
+      className="scroll-smooth"
+      data-scroll-behavior="smooth"
+    >
+      <body className="min-h-screen bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+        <ThemeInitializer />
+        <NextIntlClientProvider>
+          <SiteHeader />
+          <main id="top" className="mx-auto max-w-3xl px-6 py-16">
+            {children}
+          </main>
+          <SiteFooter />
+        </NextIntlClientProvider>
+      </body>
+    </html>
   );
 }
