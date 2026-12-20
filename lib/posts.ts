@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
+import { getMarkdownSlugs } from "./content-files";
 
 export type LocalPostMetadata = {
   slug: string;
@@ -156,30 +157,13 @@ export async function getLocalPosts(
   "use cache";
 
   const activeLocale = resolveLocale(locale);
-  const fileNames = await fs.readdir(path.join(postsDirectory, defaultLocale));
+  const slugs = await getMarkdownSlugs(postsDirectory);
 
   const posts = await Promise.all(
-    fileNames
-      .filter((fileName) => fileName.endsWith(".md"))
-      .map(async (fileName) => {
-        const slug = fileName.replace(/\.md$/, "");
-
-        if (!isValidSlug(slug)) {
-          console.warn(
-            `Skipping post file "${fileName}": slug must contain only lowercase letters, numbers, and hyphens.`,
-          );
-
-          return null;
-        }
-
-        const post = await getLocalPostBySlug(activeLocale, slug);
-
-        if (!post) {
-          return null;
-        }
-
-        return post.metadata;
-      }),
+    slugs.map(async (slug) => {
+      const post = await getLocalPostBySlug(activeLocale, slug);
+      return post?.metadata ?? null;
+    }),
   );
 
   return posts
