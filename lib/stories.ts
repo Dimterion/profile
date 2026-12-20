@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
+import { getMarkdownSlugs } from "./content-files";
 
 const storiesDirectory = path.join(process.cwd(), "content", "stories");
 const defaultLocale = "en";
@@ -150,32 +151,13 @@ export async function getStories(locale: string): Promise<StoryMetadata[]> {
   "use cache";
 
   const activeLocale = resolveLocale(locale);
-  const fileNames = await fs.readdir(
-    path.join(storiesDirectory, defaultLocale),
-  );
+  const slugs = await getMarkdownSlugs(storiesDirectory);
 
   const stories = await Promise.all(
-    fileNames
-      .filter((fileName) => fileName.endsWith(".md"))
-      .map(async (fileName) => {
-        const slug = fileName.replace(/\.md$/, "");
-
-        if (!isValidSlug(slug)) {
-          console.warn(
-            `Skipping story file "${fileName}": slug must contain only lowercase letters, numbers, and hyphens.`,
-          );
-
-          return null;
-        }
-
-        const story = await getStoryBySlug(activeLocale, slug);
-
-        if (!story) {
-          return null;
-        }
-
-        return story.metadata;
-      }),
+    slugs.map(async (slug) => {
+      const story = await getStoryBySlug(activeLocale, slug);
+      return story?.metadata ?? null;
+    }),
   );
 
   return stories
