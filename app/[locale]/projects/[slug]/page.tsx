@@ -27,13 +27,23 @@ export async function generateMetadata({
     notFound();
   }
 
+  const projectPath = `/projects/${project.slug}`;
+  const canonical = `/${locale}${projectPath}`;
+
   return {
     title: project.title,
     description: project.summary,
+    alternates: {
+      canonical,
+      languages: {
+        en: `/en${projectPath}`,
+        fr: `/fr${projectPath}`,
+      },
+    },
     openGraph: {
       title: project.title,
       description: project.summary,
-      url: `/projects/${project.slug}`,
+      url: canonical,
     },
   };
 }
