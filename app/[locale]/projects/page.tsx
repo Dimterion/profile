@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ProjectCard } from "@/components/ProjectCard";
 import { getProjects } from "@/lib/projects";
+import { getLocalizedAlternates } from "@/i18n/metadata";
 
 type ProjectsPageProps = {
   params: Promise<{
@@ -11,12 +12,23 @@ type ProjectsPageProps = {
   }>;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProjectsPageProps): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations("Projects");
+  const title = t("title");
+  const description = t("description");
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
+    alternates: getLocalizedAlternates(locale, "/projects"),
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}/projects`,
+    },
   };
 }
 
