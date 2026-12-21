@@ -24,14 +24,6 @@ export function ThemeToggle() {
         rootElement.classList.remove("theme-changing");
       });
     });
-
-    rootElement.classList.toggle("dark", nextIsDarkMode);
-
-    try {
-      localStorage.setItem("theme", nextIsDarkMode ? "dark" : "light");
-    } catch {
-      console.log("Local storage unavailable.");
-    }
   }
 
   return (

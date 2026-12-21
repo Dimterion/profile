@@ -34,14 +34,16 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const posts = await getLocalPosts("en");
-
-  return routing.locales.flatMap((locale) =>
-    posts.map((post) => ({
-      locale,
-      slug: post.slug,
-    })),
-  );
+  return (
+    await Promise.all(
+      routing.locales.map(async (locale) =>
+        (await getLocalPosts(locale)).map((post) => ({
+          locale,
+          slug: post.slug,
+        })),
+      ),
+    )
+  ).flat();
 }
 
 export default function PostPage({ params }: PostPageProps) {

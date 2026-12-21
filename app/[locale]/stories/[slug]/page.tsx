@@ -34,14 +34,16 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  const stories = await getStories("en");
-
-  return routing.locales.flatMap((locale) =>
-    stories.map((story) => ({
-      locale,
-      slug: story.slug,
-    })),
-  );
+  return (
+    await Promise.all(
+      routing.locales.map(async (locale) =>
+        (await getStories(locale)).map((story) => ({
+          locale,
+          slug: story.slug,
+        })),
+      ),
+    )
+  ).flat();
 }
 
 export default function StoryPage({ params }: StoryPageProps) {
