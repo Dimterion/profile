@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProjectDetails } from "./project-details";
 import { getProjectBySlug, projects } from "@/lib/projects";
+import { getLocalizedAlternates } from "@/i18n/metadata";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -28,22 +29,15 @@ export async function generateMetadata({
   }
 
   const projectPath = `/projects/${project.slug}`;
-  const canonical = `/${locale}${projectPath}`;
 
   return {
     title: project.title,
     description: project.summary,
-    alternates: {
-      canonical,
-      languages: {
-        en: `/en${projectPath}`,
-        fr: `/fr${projectPath}`,
-      },
-    },
+    alternates: getLocalizedAlternates(locale, projectPath),
     openGraph: {
       title: project.title,
       description: project.summary,
-      url: canonical,
+      url: `/${locale}${projectPath}`,
     },
   };
 }
