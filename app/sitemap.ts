@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/lib/projects";
+import { getProjects } from "@/lib/projects";
 import { getCurrentDate } from "@/lib/current-date";
 import { getStories } from "@/lib/stories";
 import { getLocalPosts } from "@/lib/posts";
@@ -9,10 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = await getCurrentDate();
   const baseUrl = "https://dimterion.com";
 
-  const stories = await getStories("en");
-  const posts = await getLocalPosts("en");
-
-  const staticPaths = ["", "/projects"];
+  const staticPaths = ["", "/projects", "/posts", "/stories"];
 
   const staticUrls = routing.locales.flatMap((locale) =>
     staticPaths.map((path) => ({
@@ -23,7 +20,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  const projectUrls = routing.locales.flatMap((locale) =>
+  const localizedProjects = await Promise.all(
+    routing.locales.map((locale) => ({
+      locale,
+      projects: getProjects(locale),
+    })),
+  );
+
+  const projectUrls = localizedProjects.flatMap(({ locale, projects }) =>
     projects.map((project) => ({
       url: `${baseUrl}/${locale}/projects/${project.slug}`,
       lastModified,
@@ -32,7 +36,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  const storyUrls = routing.locales.flatMap((locale) =>
+  const localizedStories = await Promise.all(
+    routing.locales.map(async (locale) => ({
+      locale,
+      stories: await getStories(locale),
+    })),
+  );
+
+  const storyUrls = localizedStories.flatMap(({ locale, stories }) =>
     stories.map((story) => ({
       url: `${baseUrl}/${locale}/stories/${story.slug}`,
       lastModified: story.publishedAt
@@ -43,7 +54,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  const postUrls = routing.locales.flatMap((locale) =>
+  const localizedPosts = await Promise.all(
+    routing.locales.map(async (locale) => ({
+      locale,
+      posts: await getLocalPosts(locale),
+    })),
+  );
+
+  const postUrls = localizedPosts.flatMap(({ locale, posts }) =>
     posts.map((post) => ({
       url: `${baseUrl}/${locale}/posts/${post.slug}`,
       lastModified: post.publishedAt
