@@ -33,6 +33,7 @@ export async function HomeContent({ params }: HomeContentProps) {
           width={150}
           height={150}
           className="rounded-lg"
+          loading="eager"
         />
 
         <div>

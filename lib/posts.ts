@@ -221,11 +221,13 @@ export async function getLatestMediumPosts(): Promise<MediumPost[]> {
     });
 
     const feed = parser.parse(xml);
-    const items = feed?.rss?.channel?.item;
-
-    if (!Array.isArray(items)) {
-      return [];
-    }
+    const parsedItems = feed?.rss?.channel?.item;
+    const items =
+      parsedItems == null
+        ? []
+        : Array.isArray(parsedItems)
+          ? parsedItems
+          : [parsedItems];
 
     return items.slice(0, MAX_POSTS).map((item) => {
       const categories = item.category
