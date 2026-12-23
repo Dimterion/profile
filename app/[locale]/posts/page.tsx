@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getLocalPosts } from "@/lib/posts";
+import { getLocalizedAlternates } from "@/i18n/metadata";
 
 type PostsPageProps = {
   params: Promise<{
@@ -10,12 +11,23 @@ type PostsPageProps = {
   }>;
 };
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("Posts");
+export async function generateMetadata({
+  params,
+}: PostsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Posts" });
+  const title = t("title");
+  const description = t("description");
 
   return {
-    title: t("title"),
-    description: t("description"),
+    title,
+    description,
+    alternates: getLocalizedAlternates(locale, "/posts"),
+    openGraph: {
+      title,
+      description,
+      url: `/${locale}/posts`,
+    },
   };
 }
 
