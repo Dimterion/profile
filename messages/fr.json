@@ -18,6 +18,11 @@
       "description": "Contactez-moi au sujet d’un projet, d’une question ou d’une opportunité."
     }
   },
+  "ProjectCard": {
+    "readMore": "En savoir plus",
+    "liveSite": "Voir le site",
+    "github": "GitHub"
+  },
   "ContactForm": {
     "name": {
       "label": "Nom",

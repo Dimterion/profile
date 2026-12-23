@@ -1,11 +1,14 @@
 import { Link } from "@/i18n/navigation";
 import type { Project } from "@/lib/projects";
+import { useTranslations } from "next-intl";
 
 type ProjectCardProps = {
   project: Project;
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
+  const t = useTranslations("ProjectCard");
+
   return (
     <article className="rounded-lg border border-neutral-200 bg-neutral-50 p-6 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700">
       <p className="text-xs text-neutral-600 dark:text-neutral-400">
@@ -41,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/projects/${project.slug}`}
           className="font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100 dark:hover:text-neutral-300"
         >
-          Read more
+          {t("readMore")}
         </Link>
 
         {project.liveUrl ? (
@@ -51,7 +54,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="text-neutral-600 underline-offset-4 hover:underline dark:text-neutral-400"
           >
-            Live site
+            {t("liveSite")}
           </a>
         ) : null}
 
@@ -62,7 +65,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             rel="noopener noreferrer"
             className="text-neutral-600 underline-offset-4 hover:underline dark:text-neutral-400"
           >
-            GitHub
+            {t("github")}
           </a>
         ) : null}
       </div>

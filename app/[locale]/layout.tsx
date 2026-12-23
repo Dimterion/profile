@@ -35,7 +35,6 @@ export const metadata: Metadata = {
     title: "Dmitrii | Developer",
     description:
       "Personal website of Dmitrii, a developer and technical consultant building web applications with React, TypeScript, and Next.js.",
-    url: "https://dimterion.com",
   },
 };
 
