@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getStories, getStoryBySlug } from "@/lib/stories";
+import { getLocalizedAlternates } from "@/i18n/metadata";
 
 type StoryPageProps = {
   params: Promise<{
@@ -27,9 +28,28 @@ export async function generateMetadata({
 
   const t = await getTranslations("Stories");
 
+  const availableLocales = (
+    await Promise.all(
+      routing.locales.map(async (candidate) =>
+        (await getStoryBySlug(candidate, slug)) ? candidate : null,
+      ),
+    )
+  ).filter(
+    (candidate): candidate is (typeof routing.locales)[number] =>
+      candidate !== null,
+  );
+
+  const storyPath = `/stories/${slug}`;
+
   return {
     title: story.metadata.title,
     description: story.metadata.summary ?? t("description"),
+    alternates: getLocalizedAlternates(locale, storyPath, availableLocales),
+    openGraph: {
+      title: story.metadata.title,
+      description: story.metadata.summary ?? t("description"),
+      url: `/${locale}${storyPath}`,
+    },
   };
 }
 
