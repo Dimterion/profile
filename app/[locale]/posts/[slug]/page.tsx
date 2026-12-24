@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getLocalPosts, getLocalPostBySlug } from "@/lib/posts";
 import { routing } from "@/i18n/routing";
+import { getLocalizedAlternates } from "@/i18n/metadata";
 
 type PostPageProps = {
   params: Promise<{
@@ -27,9 +28,28 @@ export async function generateMetadata({
 
   const t = await getTranslations("Posts");
 
+  const availableLocales = (
+    await Promise.all(
+      routing.locales.map(async (candidate) =>
+        (await getLocalPostBySlug(candidate, slug)) ? candidate : null,
+      ),
+    )
+  ).filter(
+    (candidate): candidate is (typeof routing.locales)[number] =>
+      candidate !== null,
+  );
+
+  const postPath = `/posts/${slug}`;
+
   return {
     title: post.metadata.title,
     description: post.metadata.summary ?? t("description"),
+    alternates: getLocalizedAlternates(locale, postPath, availableLocales),
+    openGraph: {
+      title: post.metadata.title,
+      description: post.metadata.summary ?? t("description"),
+      url: `/${locale}${postPath}`,
+    },
   };
 }
 
