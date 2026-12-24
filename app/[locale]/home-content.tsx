@@ -90,7 +90,7 @@ export async function HomeContent({ params }: HomeContentProps) {
               rel="noopener noreferrer"
               className="underline underline-offset-4"
             >
-              Medium
+              {t("posts.readMore")}
             </a>
             .
           </p>
