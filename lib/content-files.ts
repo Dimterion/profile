@@ -27,3 +27,28 @@ export async function getMarkdownSlugs(directory: string): Promise<string[]> {
     ),
   ].sort();
 }
+
+export async function readLocalizedMarkdown(
+  directory: string,
+  locale: string,
+  slug: string,
+  defaultLocale: string,
+): Promise<string> {
+  const localizedPath = path.join(directory, locale, `${slug}.md`);
+
+  try {
+    return await fs.readFile(localizedPath, "utf8");
+  } catch (error) {
+    if (
+      locale !== defaultLocale &&
+      (error as NodeJS.ErrnoException).code === "ENOENT"
+    ) {
+      return fs.readFile(
+        path.join(directory, defaultLocale, `${slug}.md`),
+        "utf8",
+      );
+    }
+
+    throw error;
+  }
+}

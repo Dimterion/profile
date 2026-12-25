@@ -1,8 +1,7 @@
-import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
-import { getMarkdownSlugs } from "./content-files";
+import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
 
 const storiesDirectory = path.join(process.cwd(), "content", "stories");
 const defaultLocale = "en";
@@ -17,10 +16,13 @@ async function readStoryFile(
   locale: string,
   slug: string,
 ): Promise<Story | null> {
-  const filePath = path.join(storiesDirectory, locale, `${slug}.md`);
-
   try {
-    const fileContent = await fs.readFile(filePath, "utf8");
+    const fileContent = await readLocalizedMarkdown(
+      storiesDirectory,
+      locale,
+      slug,
+      defaultLocale,
+    );
     const story = parseStoryFile(slug, fileContent);
 
     if (!story) {

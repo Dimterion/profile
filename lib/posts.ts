@@ -1,9 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
-import fs from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
-import { getMarkdownSlugs } from "./content-files";
+import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
 
 export type LocalPostMetadata = {
   slug: string;
@@ -33,10 +32,13 @@ async function readPostFile(
   locale: string,
   slug: string,
 ): Promise<LocalPost | null> {
-  const filePath = path.join(postsDirectory, locale, `${slug}.md`);
-
   try {
-    const fileContent = await fs.readFile(filePath, "utf8");
+    const fileContent = await readLocalizedMarkdown(
+      postsDirectory,
+      locale,
+      slug,
+      defaultLocale,
+    );
     const post = parsePostFile(slug, fileContent);
 
     if (!post) {
