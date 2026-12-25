@@ -23,7 +23,6 @@ export function ThemeInitializer() {
       (storedTheme === null &&
         window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-    root.classList.toggle("dark", isDark);
     root.classList.add("theme-changing");
     root.classList.toggle("dark", isDark);
     root.dataset.themeInitialized = "true";
