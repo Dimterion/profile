@@ -191,6 +191,41 @@ export async function getLocalPostBySlug(
   return readPostFile(resolveLocale(locale), slug);
 }
 
+export function parseMediumFeed(xml: string): MediumPost[] {
+  const parser = new XMLParser({
+    ignoreAttributes: false,
+    trimValues: true,
+  });
+
+  const feed = parser.parse(xml);
+  const parsedItems = feed?.rss?.channel?.item;
+  const items =
+    parsedItems == null
+      ? []
+      : Array.isArray(parsedItems)
+        ? parsedItems
+        : [parsedItems];
+
+  return items.slice(0, MAX_POSTS).map((item) => {
+    const categories = item.category
+      ? Array.isArray(item.category)
+        ? item.category
+        : [item.category]
+      : [];
+
+    return {
+      title: item.title ?? "",
+      link: item.link ?? "",
+      publishedAt: item.pubDate ?? "",
+      categories: categories
+        .map((category: string | { "#text": string }) =>
+          typeof category === "string" ? category : category["#text"],
+        )
+        .filter(Boolean),
+    };
+  });
+}
+
 export type MediumPost = {
   title: string;
   link: string;
@@ -216,39 +251,7 @@ export async function getLatestMediumPosts(): Promise<MediumPost[]> {
       throw new Error(`Medium RSS request failed: ${response.status}`);
     }
 
-    const xml = await response.text();
-    const parser = new XMLParser({
-      ignoreAttributes: false,
-      trimValues: true,
-    });
-
-    const feed = parser.parse(xml);
-    const parsedItems = feed?.rss?.channel?.item;
-    const items =
-      parsedItems == null
-        ? []
-        : Array.isArray(parsedItems)
-          ? parsedItems
-          : [parsedItems];
-
-    return items.slice(0, MAX_POSTS).map((item) => {
-      const categories = item.category
-        ? Array.isArray(item.category)
-          ? item.category
-          : [item.category]
-        : [];
-
-      return {
-        title: item.title ?? "",
-        link: item.link ?? "",
-        publishedAt: item.pubDate ?? "",
-        categories: categories
-          .map((category: string | { "#text": string }) =>
-            typeof category === "string" ? category : category["#text"],
-          )
-          .filter(Boolean),
-      };
-    });
+    return parseMediumFeed(await response.text());
   } catch (error) {
     console.error("Unable to load Medium posts:", error);
     return [];
