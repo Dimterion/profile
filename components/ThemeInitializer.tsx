@@ -32,7 +32,6 @@ export function ThemeInitializer() {
         root.classList.remove("theme-changing");
       });
     });
-    root.dataset.themeInitialized = "true";
   }, []);
 
   return null;
