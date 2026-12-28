@@ -16,11 +16,47 @@ export type Project = {
   imageAlt?: string;
   liveUrl?: string;
   repositoryUrl?: string;
+  publishedAt?: string;
+  draft?: boolean;
 };
 
 const projectsDirectory = path.join(process.cwd(), "content", "projects");
 const defaultLocale = "en";
 const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
+
+const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidIsoDate(value: string): boolean {
+  if (!isoDatePattern.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00Z`);
+
+  return (
+    !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
+
+function isPublished(project: Project): boolean {
+  if (project.publishedAt && !isValidIsoDate(project.publishedAt)) {
+    console.warn(
+      `Project "${project.slug}" has an invalid publishedAt date: "${project.publishedAt}". Expected YYYY-MM-DD.`,
+    );
+
+    return false;
+  }
+
+  if (project.draft) {
+    return false;
+  }
+
+  if (!project.publishedAt) {
+    return true;
+  }
+
+  return Date.parse(`${project.publishedAt}T00:00:00Z`) <= Date.now();
+}
 
 function resolveLocale(locale: string): string {
   return routing.locales.includes(locale as (typeof routing.locales)[number])
@@ -74,9 +110,9 @@ function parseProjectFile(slug: string, fileContent: string): Project | null {
     return null;
   }
 
-  if (fields.draft === true) {
-    return null;
-  }
+  const publishedAt =
+    typeof fields.publishedAt === "string" ? fields.publishedAt : undefined;
+  const draft = fields.draft === true;
 
   return {
     slug,
@@ -91,6 +127,8 @@ function parseProjectFile(slug: string, fileContent: string): Project | null {
     liveUrl: optionalString(fields.liveUrl),
     repositoryUrl: optionalString(fields.repositoryUrl),
     content: fileContent.slice(match[0].length),
+    publishedAt,
+    draft,
   };
 }
 
@@ -106,7 +144,18 @@ async function readProjectFile(
       defaultLocale,
     );
 
-    return parseProjectFile(slug, fileContent) ?? undefined;
+    const project = parseProjectFile(slug, fileContent);
+
+    if (!project || !isPublished(project)) {
+      return undefined;
+    }
+
+    // Omit publishedAt if no publication date is needed.
+    // Format    
+    // draft: true
+    // publishedAt: "2027-01-01"
+
+    return project;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
       return undefined;
