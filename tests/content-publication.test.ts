@@ -99,4 +99,62 @@ describe("published content listings", () => {
       cwd.mockRestore();
     }
   });
+
+  it("excludes drafts and future projects from listings and slug lookup", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-27T12:00:00Z"));
+
+    const root = await createContentRoot();
+    const directory = path.join(root, "content", "projects", "en");
+    await fs.mkdir(directory, { recursive: true });
+
+    const fixtures = [
+      { slug: "published-project", date: "2020-01-01", draft: false },
+      { slug: "draft-project", date: "2020-01-01", draft: true },
+      { slug: "future-project", date: "2027-01-01", draft: false },
+    ];
+
+    await Promise.all(
+      fixtures.map(({ slug, date, draft }) =>
+        fs.writeFile(
+          path.join(directory, `${slug}.md`),
+          `---
+            title: ${slug}
+            summary: Summary for ${slug}
+            role: Frontend development
+            year: "2026"
+            publishedAt: "${date}"
+            draft: ${draft}
+            technologies:
+              - React
+            features:
+              - Accessible interface
+            ---
+            Project content.
+            `,
+        ),
+      ),
+    );
+
+    const cwd = vi.spyOn(process, "cwd").mockReturnValue(root);
+    vi.resetModules();
+
+    try {
+      const { getProjects, getProjectBySlug } = await import("../lib/projects");
+
+      const projects = await getProjects("en");
+
+      expect(projects.map((project) => project.slug)).toEqual([
+        "published-project",
+      ]);
+      await expect(
+        getProjectBySlug("en", "draft-project"),
+      ).resolves.toBeUndefined();
+      await expect(
+        getProjectBySlug("en", "future-project"),
+      ).resolves.toBeUndefined();
+    } finally {
+      cwd.mockRestore();
+    }
+  });
 });
