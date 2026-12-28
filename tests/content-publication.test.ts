@@ -119,19 +119,19 @@ describe("published content listings", () => {
         fs.writeFile(
           path.join(directory, `${slug}.md`),
           `---
-            title: ${slug}
-            summary: Summary for ${slug}
-            role: Frontend development
-            year: "2026"
-            publishedAt: "${date}"
-            draft: ${draft}
-            technologies:
-              - React
-            features:
-              - Accessible interface
-            ---
-            Project content.
-            `,
+title: ${slug}
+summary: Summary for ${slug}
+role: Frontend development
+year: "2026"
+publishedAt: "${date}"
+draft: ${draft}
+technologies:
+  - React
+features:
+  - Accessible interface
+---
+Project content.
+`,
         ),
       ),
     );
