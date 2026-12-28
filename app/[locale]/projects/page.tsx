@@ -89,7 +89,7 @@ function ProjectsListSkeleton() {
 
 async function ProjectsList({ params }: ProjectsPageProps) {
   const { locale } = await params;
-  const projects = getProjects(locale);
+  const projects = await getProjects(locale);
 
   return (
     <div className="mt-12 grid gap-6">

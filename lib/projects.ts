@@ -1,8 +1,13 @@
+import path from "node:path";
+import { parse } from "yaml";
+import { routing } from "@/i18n/routing";
+import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
+
 export type Project = {
   slug: string;
   title: string;
   summary: string;
-  description: string;
+  content: string;
   role: string;
   year: string;
   technologies: string[];
@@ -11,162 +16,140 @@ export type Project = {
   imageAlt?: string;
   liveUrl?: string;
   repositoryUrl?: string;
-  translations?: Record<string, ProjectTranslation>;
 };
 
-export type ProjectTranslation = {
-  title?: string;
-  summary?: string;
-  description?: string;
-  role?: string;
-  features?: string[];
-  imageAlt?: string;
-};
+const projectsDirectory = path.join(process.cwd(), "content", "projects");
+const defaultLocale = "en";
+const frontMatterPattern = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
-export const projects: Project[] = [
-  {
-    slug: "example-project-1",
-    title: "Example Project 1",
-    summary:
-      "A short description of the project, its purpose, and the problem it solves.",
-    description:
-      "A longer explanation: what the project does, why it's built, the main challenge, and the result. Concise and focused on the work done.",
-    role: "Frontend development",
-    year: "2026",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Responsive user interface",
-      "Component-based architecture",
-      "Accessible navigation and forms",
-    ],
-    imageUrl: "/images/example-project.png",
-    imageAlt: "Screenshot of the Example Project interface",
-    liveUrl: "https://example.com",
-    repositoryUrl: "https://github.com/Dimterion/profile",
-    translations: {
-      fr: {
-        title: "Projet exemple 1",
-        summary:
-          "Une courte description du projet, de son objectif et du problème qu'il résout.",
-        description:
-          "Une explication plus longue : ce que fait le projet, pourquoi il a été construit, le principal défi et le résultat.",
-        role: "Développement frontend",
-        features: [
-          "Interface utilisateur responsive",
-          "Architecture basée sur des composants",
-          "Navigation et formulaires accessibles",
-        ],
-        imageAlt: "Capture d'écran de l'interface du projet exemple",
-      },
-    },
-  },
-  {
-    slug: "example-project-2",
-    title: "Example Project 2",
-    summary:
-      "A short description of the project, its purpose, and the problem it solves.",
-    description:
-      "A longer explanation: what the project does, why it's built, the main challenge, and the result. Concise and focused on the work done.",
-    role: "Frontend development",
-    year: "2026",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Responsive user interface",
-      "Component-based architecture",
-      "Accessible navigation and forms",
-    ],
-    imageUrl: "/images/example-project.png",
-    imageAlt: "Screenshot of the Example Project interface",
-    liveUrl: "https://example.com",
-    repositoryUrl: "https://github.com/Dimterion/profile",
-    translations: {
-      fr: {
-        title: "Projet exemple 2",
-        summary:
-          "Une courte description du projet, de son objectif et du problème qu'il résout.",
-        description:
-          "Une explication plus longue : ce que fait le projet, pourquoi il a été construit, le principal défi et le résultat.",
-        role: "Développement frontend",
-        features: [
-          "Interface utilisateur responsive",
-          "Architecture basée sur des composants",
-          "Navigation et formulaires accessibles",
-        ],
-        imageAlt: "Capture d'écran de l'interface du projet exemple",
-      },
-    },
-  },
-  {
-    slug: "example-project-3",
-    title: "Example Project 3",
-    summary:
-      "A short description of the project, its purpose, and the problem it solves.",
-    description:
-      "A longer explanation: what the project does, why it's built, the main challenge, and the result. Concise and focused on the work done.",
-    role: "Frontend development",
-    year: "2026",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Responsive user interface",
-      "Component-based architecture",
-      "Accessible navigation and forms",
-    ],
-    imageUrl: "/images/example-project.png",
-    imageAlt: "Screenshot of the Example Project interface",
-    liveUrl: "https://example.com",
-    repositoryUrl: "https://github.com/Dimterion/profile",
-  },
-  {
-    slug: "example-project-4",
-    title: "Example Project 4",
-    summary:
-      "A short description of the project, its purpose, and the problem it solves.",
-    description:
-      "A longer explanation: what the project does, why it's built, the main challenge, and the result. Concise and focused on the work done.",
-    role: "Frontend development",
-    year: "2026",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Responsive user interface",
-      "Component-based architecture",
-      "Accessible navigation and forms",
-    ],
-    imageUrl: "/images/example-project.png",
-    imageAlt: "Screenshot of the Example Project interface",
-    liveUrl: "https://example.com",
-    repositoryUrl: "https://github.com/Dimterion/profile",
-  },
-];
+function resolveLocale(locale: string): string {
+  return routing.locales.includes(locale as (typeof routing.locales)[number])
+    ? locale
+    : defaultLocale;
+}
 
-function localizeProject(project: Project, locale: string): Project {
-  const translation = project.translations?.[locale];
+function isStringArray(value: unknown): value is string[] {
+  return (
+    Array.isArray(value) && value.every((item) => typeof item === "string")
+  );
+}
 
-  if (!translation) {
-    return project;
+function optionalString(value: unknown): string | undefined {
+  return typeof value === "string" ? value : undefined;
+}
+
+function parseProjectFile(slug: string, fileContent: string): Project | null {
+  const match = fileContent.match(frontMatterPattern);
+
+  if (!match) {
+    console.warn(`Project "${slug}" is missing YAML frontmatter.`);
+    return null;
   }
 
-  const base = { ...project };
-  delete base.translations;
+  let data: unknown;
+
+  try {
+    data = parse(match[1]);
+  } catch {
+    console.warn(`Project "${slug}" has invalid YAML frontmatter.`);
+    return null;
+  }
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    console.warn(`Project "${slug}" has empty or invalid frontmatter.`);
+    return null;
+  }
+
+  const fields = data as Record<string, unknown>;
+
+  if (
+    typeof fields.title !== "string" ||
+    typeof fields.summary !== "string" ||
+    typeof fields.role !== "string" ||
+    typeof fields.year !== "string" ||
+    !isStringArray(fields.technologies) ||
+    !isStringArray(fields.features)
+  ) {
+    console.warn(`Project "${slug}" is missing required frontmatter fields.`);
+    return null;
+  }
+
+  if (fields.draft === true) {
+    return null;
+  }
 
   return {
-    ...base,
-    ...translation,
+    slug,
+    title: fields.title,
+    summary: fields.summary,
+    role: fields.role,
+    year: fields.year,
+    technologies: fields.technologies,
+    features: fields.features,
+    imageUrl: optionalString(fields.imageUrl),
+    imageAlt: optionalString(fields.imageAlt),
+    liveUrl: optionalString(fields.liveUrl),
+    repositoryUrl: optionalString(fields.repositoryUrl),
+    content: fileContent.slice(match[0].length),
   };
 }
 
-export function getProjects(locale: string): Project[] {
-  return projects.map((project) => localizeProject(project, locale));
-}
-
-export function getProjectBySlug(
+async function readProjectFile(
   locale: string,
   slug: string,
-): Project | undefined {
-  return getProjects(locale).find((project) => project.slug === slug);
+): Promise<Project | undefined> {
+  try {
+    const fileContent = await readLocalizedMarkdown(
+      projectsDirectory,
+      locale,
+      slug,
+      defaultLocale,
+    );
+
+    return parseProjectFile(slug, fileContent) ?? undefined;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return undefined;
+    }
+
+    throw error;
+  }
 }
 
-export function getLatestProjects(locale: string, limit = 3): Project[] {
-  return getProjects(locale)
+export async function getProjects(locale: string): Promise<Project[]> {
+  "use cache";
+
+  const activeLocale = resolveLocale(locale);
+  const slugs = await getMarkdownSlugs(projectsDirectory);
+  const projects = await Promise.all(
+    slugs.map((slug) => readProjectFile(activeLocale, slug)),
+  );
+
+  return projects.filter(
+    (project): project is Project => project !== undefined,
+  );
+}
+
+export async function getProjectBySlug(
+  locale: string,
+  slug: string,
+): Promise<Project | undefined> {
+  "use cache";
+
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    return undefined;
+  }
+
+  return readProjectFile(resolveLocale(locale), slug);
+}
+
+export async function getLatestProjects(
+  locale: string,
+  limit = 3,
+): Promise<Project[]> {
+  const projects = await getProjects(locale);
+
+  return [...projects]
     .sort((a, b) => b.year.localeCompare(a.year))
     .slice(0, limit);
 }

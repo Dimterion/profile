@@ -22,7 +22,7 @@ export async function HomeContent({ params }: HomeContentProps) {
 
   const t = await getTranslations("HomePage");
   const latestPosts = await getLatestMediumPosts();
-  const latestProjects = getLatestProjects(locale, 3);
+  const latestProjects = await getLatestProjects(locale, 3);
 
   return (
     <>

@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/lib/projects";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 type ProjectDetailsProps = {
   params: Promise<{
@@ -13,7 +15,7 @@ type ProjectDetailsProps = {
 
 export async function ProjectDetails({ params }: ProjectDetailsProps) {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(locale, slug);
+  const project = await getProjectBySlug(locale, slug);
   const t = await getTranslations("ProjectPage");
 
   if (!project) {
@@ -51,9 +53,11 @@ export async function ProjectDetails({ params }: ProjectDetailsProps) {
         </div>
       ) : null}
 
-      <p className="mt-8 max-w-prose text-neutral-600 dark:text-neutral-400">
-        {project.description}
-      </p>
+      <div className="prose prose-neutral dark:prose-invert mt-8 max-w-none">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          {project.content}
+        </ReactMarkdown>
+      </div>
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">

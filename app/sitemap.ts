@@ -21,9 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   const localizedProjects = await Promise.all(
-    routing.locales.map((locale) => ({
+    routing.locales.map(async (locale) => ({
       locale,
-      projects: getProjects(locale),
+      projects: await getProjects(locale),
     })),
   );
 

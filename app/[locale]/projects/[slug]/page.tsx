@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProjectDetails } from "./project-details";
-import { getProjectBySlug, projects } from "@/lib/projects";
+import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+import { routing } from "@/i18n/routing";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -12,17 +13,24 @@ type ProjectPageProps = {
   }>;
 };
 
-export function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+export async function generateStaticParams() {
+  return (
+    await Promise.all(
+      routing.locales.map(async (locale) =>
+        (await getProjects(locale)).map((project) => ({
+          locale,
+          slug: project.slug,
+        })),
+      ),
+    )
+  ).flat();
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const project = getProjectBySlug(locale, slug);
+  const project = await getProjectBySlug(locale, slug);
 
   if (!project) {
     notFound();
