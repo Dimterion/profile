@@ -19,7 +19,7 @@
     }
   },
   "ProjectCard": {
-    "readMore": "Read more",
+    "readMore": "Read more about {project}",
     "liveSite": "Live site",
     "github": "GitHub"
   },

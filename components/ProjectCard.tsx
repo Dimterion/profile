@@ -44,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/projects/${project.slug}`}
           className="font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100 dark:hover:text-neutral-300"
         >
-          {t("readMore")}
+          {t("readMore", { project: project.title })}
         </Link>
 
         {project.liveUrl ? (
