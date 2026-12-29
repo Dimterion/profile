@@ -1,26 +1,16 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { getProjectBySlug } from "@/lib/projects";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Project } from "@/lib/projects";
 
 type ProjectDetailsProps = {
-  params: Promise<{
-    locale: string;
-    slug: string;
-  }>;
+  project: Project;
 };
 
-export async function ProjectDetails({ params }: ProjectDetailsProps) {
-  const { locale, slug } = await params;
-  const project = await getProjectBySlug(locale, slug);
+export async function ProjectDetails({ project }: ProjectDetailsProps) {
   const t = await getTranslations("ProjectPage");
-
-  if (!project) {
-    notFound();
-  }
 
   return (
     <article>

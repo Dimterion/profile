@@ -6,6 +6,8 @@ import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 
+export const instant = false;
+
 type ProjectPageProps = {
   params: Promise<{
     locale: string;
@@ -50,10 +52,17 @@ export async function generateMetadata({
   };
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { locale, slug } = await params;
+  const project = await getProjectBySlug(locale, slug);
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <Suspense fallback={null}>
-      <ProjectDetails params={params} />
+      <ProjectDetails project={project} />
     </Suspense>
   );
 }
