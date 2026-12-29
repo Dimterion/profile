@@ -5,9 +5,11 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getLocalPosts, getLocalPostBySlug } from "@/lib/posts";
+import { getLocalPosts, getLocalPostBySlug, LocalPost } from "@/lib/posts";
 import { routing } from "@/i18n/routing";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+
+export const instant = false;
 
 type PostPageProps = {
   params: Promise<{
@@ -66,7 +68,14 @@ export async function generateStaticParams() {
   ).flat();
 }
 
-export default function PostPage({ params }: PostPageProps) {
+export default async function PostPage({ params }: PostPageProps) {
+  const { locale, slug } = await params;
+  const post = await getLocalPostBySlug(locale, slug);
+
+  if (!post) {
+    notFound();
+  }
+
   return (
     <Suspense
       fallback={
@@ -77,19 +86,12 @@ export default function PostPage({ params }: PostPageProps) {
         </div>
       }
     >
-      <PostContent params={params} />
+      <PostContent post={post} />
     </Suspense>
   );
 }
 
-async function PostContent({ params }: PostPageProps) {
-  const { locale, slug } = await params;
-  const post = await getLocalPostBySlug(locale, slug);
-
-  if (!post) {
-    notFound();
-  }
-
+async function PostContent({ post }: { post: LocalPost }) {
   const t = await getTranslations("Posts");
   const { metadata, content } = post;
 
