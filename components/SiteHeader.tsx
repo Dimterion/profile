@@ -1,7 +1,7 @@
 import { HomeLink } from "@/components/HomeLink";
 import { HeaderNavigation } from "@/components/HeaderNavigation";
-import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 
 export async function SiteHeader() {
   return (

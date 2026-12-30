@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getProjects } from "@/lib/projects";
+import { routing } from "@/i18n/routing";
 import { getCurrentDate } from "@/lib/current-date";
+import { getProjects } from "@/lib/projects";
 import { getStories } from "@/lib/stories";
 import { getLocalPosts } from "@/lib/posts";
-import { routing } from "@/i18n/routing";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = await getCurrentDate();

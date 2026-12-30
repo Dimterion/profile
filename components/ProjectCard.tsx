@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
-import type { Project } from "@/lib/projects";
 import { useTranslations } from "next-intl";
+import type { Project } from "@/lib/projects";
 
 type ProjectCardProps = {
   project: Project;

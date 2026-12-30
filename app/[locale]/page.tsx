@@ -1,8 +1,8 @@
-import { Suspense } from "react";
-import { HomeContent } from "./home-content";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+import { HomeContent } from "./home-content";
 
 type HomePageProps = {
   params: Promise<{
