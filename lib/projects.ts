@@ -151,7 +151,7 @@ async function readProjectFile(
     }
 
     // Omit publishedAt if no publication date is needed.
-    // Format    
+    // Format
     // draft: true
     // publishedAt: "2027-01-01"
 

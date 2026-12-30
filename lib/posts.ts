@@ -1,7 +1,7 @@
-import { XMLParser } from "fast-xml-parser";
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
+import { XMLParser } from "fast-xml-parser";
 import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
 
 export type LocalPostMetadata = {

@@ -1,5 +1,5 @@
-import fs from "node:fs/promises";
 import path from "node:path";
+import fs from "node:fs/promises";
 import { routing } from "@/i18n/routing";
 
 export async function getMarkdownSlugs(directory: string): Promise<string[]> {
