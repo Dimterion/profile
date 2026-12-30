@@ -6,8 +6,10 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getStories, getStoryBySlug } from "@/lib/stories";
+import { getStories, getStoryBySlug, Story } from "@/lib/stories";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+
+export const instant = false;
 
 type StoryPageProps = {
   params: Promise<{
@@ -66,7 +68,14 @@ export async function generateStaticParams() {
   ).flat();
 }
 
-export default function StoryPage({ params }: StoryPageProps) {
+export default async function StoryPage({ params }: StoryPageProps) {
+  const { locale, slug } = await params;
+  const story = await getStoryBySlug(locale, slug);
+
+  if (!story) {
+    notFound();
+  }
+
   return (
     <Suspense
       fallback={
@@ -78,19 +87,12 @@ export default function StoryPage({ params }: StoryPageProps) {
         </div>
       }
     >
-      <StoryContent params={params} />
+      <StoryContent story={story} />
     </Suspense>
   );
 }
 
-async function StoryContent({ params }: StoryPageProps) {
-  const { locale, slug } = await params;
-  const story = await getStoryBySlug(locale, slug);
-
-  if (!story) {
-    notFound();
-  }
-
+async function StoryContent({ story }: { story: Story }) {
   const t = await getTranslations("Stories");
   const { metadata, content } = story;
 
