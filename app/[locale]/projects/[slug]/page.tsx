@@ -40,10 +40,21 @@ export async function generateMetadata({
 
   const projectPath = `/projects/${project.slug}`;
 
+  const availableLocales = (
+    await Promise.all(
+      routing.locales.map(async (candidate) =>
+        (await getProjectBySlug(candidate, slug)) ? candidate : null,
+      ),
+    )
+  ).filter(
+    (candidate): candidate is (typeof routing.locales)[number] =>
+      candidate !== null,
+  );
+
   return {
     title: project.title,
     description: project.summary,
-    alternates: getLocalizedAlternates(locale, projectPath),
+    alternates: getLocalizedAlternates(locale, projectPath, availableLocales),
     openGraph: {
       title: project.title,
       description: project.summary,
