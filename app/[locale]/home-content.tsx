@@ -1,12 +1,12 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ContactForm } from "@/components/ContactForm";
-import { PostCard } from "@/components/PostCard";
-import { ProjectCard } from "@/components/ProjectCard";
-import { SectionHeading } from "@/components/SectionHeading";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { getTranslations } from "next-intl/server";
 import { getLatestMediumPosts } from "@/lib/posts";
 import { getLatestProjects } from "@/lib/projects";
-import { Link } from "@/i18n/navigation";
-import Image from "next/image";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ProjectCard } from "@/components/ProjectCard";
+import { PostCard } from "@/components/PostCard";
+import { ContactForm } from "@/components/ContactForm";
 import profileImg from "@/public/images/profile_img.jpg";
 
 type HomeContentProps = {
@@ -17,8 +17,6 @@ type HomeContentProps = {
 
 export async function HomeContent({ params }: HomeContentProps) {
   const { locale } = await params;
-
-  setRequestLocale(locale);
 
   const t = await getTranslations("HomePage");
   const latestPosts = await getLatestMediumPosts();

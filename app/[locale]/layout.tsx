@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { ThemeInitializer } from "@/components/ThemeInitializer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { routing } from "@/i18n/routing";
-import { ThemeInitializer } from "@/components/ThemeInitializer";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -49,8 +48,6 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
-
-  setRequestLocale(locale);
 
   return (
     <html
