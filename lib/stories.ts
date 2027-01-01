@@ -1,7 +1,11 @@
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
-import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
+import {
+  getMarkdownSlugs,
+  hasLocalizedMarkdown,
+  readLocalizedMarkdown,
+} from "./content-files";
 
 const storiesDirectory = path.join(process.cwd(), "content", "stories");
 const defaultLocale = "en";
@@ -183,4 +187,15 @@ export async function getStoryBySlug(
   }
 
   return readStoryFile(resolveLocale(locale), slug);
+}
+
+export async function hasStoryInLocale(
+  locale: string,
+  slug: string,
+): Promise<boolean> {
+  if (!isValidSlug(slug)) {
+    return false;
+  }
+
+  return hasLocalizedMarkdown(storiesDirectory, locale, slug);
 }
