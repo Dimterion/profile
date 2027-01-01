@@ -1,13 +1,13 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { getLocalPosts, getLocalPostBySlug, LocalPost } from "@/lib/posts";
 import { routing } from "@/i18n/routing";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+import { Link } from "@/i18n/navigation";
+import { getLocalPosts, getLocalPostBySlug, LocalPost } from "@/lib/posts";
 
 export const instant = false;
 

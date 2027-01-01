@@ -1,10 +1,10 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
-import { ProjectCard } from "@/components/ProjectCard";
-import { getProjects } from "@/lib/projects";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+import { getProjects } from "@/lib/projects";
+import { ProjectCard } from "@/components/ProjectCard";
 
 type ProjectsPageProps = {
   params: Promise<{

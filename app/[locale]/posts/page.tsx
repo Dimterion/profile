@@ -1,9 +1,9 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
-import { getLocalPosts } from "@/lib/posts";
 import { getLocalizedAlternates } from "@/i18n/metadata";
+import { getLocalPosts } from "@/lib/posts";
 
 type PostsPageProps = {
   params: Promise<{
