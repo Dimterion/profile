@@ -1,7 +1,11 @@
 import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
-import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
+import {
+  getMarkdownSlugs,
+  hasLocalizedMarkdown,
+  readLocalizedMarkdown,
+} from "./content-files";
 
 export type Project = {
   slug: string;
@@ -190,6 +194,17 @@ export async function getProjectBySlug(
   }
 
   return readProjectFile(resolveLocale(locale), slug);
+}
+
+export async function hasProjectInLocale(
+  locale: string,
+  slug: string,
+): Promise<boolean> {
+  if (!/^[a-z0-9-]+$/.test(slug)) {
+    return false;
+  }
+
+  return hasLocalizedMarkdown(projectsDirectory, locale, slug);
 }
 
 export async function getLatestProjects(

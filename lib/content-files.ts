@@ -28,6 +28,23 @@ export async function getMarkdownSlugs(directory: string): Promise<string[]> {
   ].sort();
 }
 
+export async function hasLocalizedMarkdown(
+  directory: string,
+  locale: string,
+  slug: string,
+): Promise<boolean> {
+  try {
+    await fs.access(path.join(directory, locale, `${slug}.md`));
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return false;
+    }
+
+    throw error;
+  }
+}
+
 export async function readLocalizedMarkdown(
   directory: string,
   locale: string,
