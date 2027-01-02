@@ -1,8 +1,3 @@
-import { cacheLife } from "next/cache";
-
-export async function getCurrentDate() {
-  "use cache";
-  cacheLife("max");
-
+export function getCurrentDate(): Date {
   return new Date();
 }

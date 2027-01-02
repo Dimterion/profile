@@ -6,7 +6,7 @@ import { getStories } from "@/lib/stories";
 import { getLocalPosts } from "@/lib/posts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const lastModified = await getCurrentDate();
+  const lastModified = getCurrentDate();
   const baseUrl = "https://dimterion.com";
 
   const staticPaths = ["", "/projects", "/posts", "/stories"];
@@ -30,7 +30,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projectUrls = localizedProjects.flatMap(({ locale, projects }) =>
     projects.map((project) => ({
       url: `${baseUrl}/${locale}/projects/${project.slug}`,
-      lastModified,
+      lastModified: project.publishedAt
+        ? new Date(project.publishedAt)
+        : lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
