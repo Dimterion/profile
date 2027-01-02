@@ -7,7 +7,12 @@ import remarkGfm from "remark-gfm";
 import { routing } from "@/i18n/routing";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
-import { getLocalPosts, getLocalPostBySlug, LocalPost } from "@/lib/posts";
+import {
+  getLocalPosts,
+  getLocalPostBySlug,
+  LocalPost,
+  hasPostInLocale,
+} from "@/lib/posts";
 
 export const instant = false;
 
@@ -33,7 +38,7 @@ export async function generateMetadata({
   const availableLocales = (
     await Promise.all(
       routing.locales.map(async (candidate) =>
-        (await getLocalPostBySlug(candidate, slug)) ? candidate : null,
+        (await hasPostInLocale(candidate, slug)) ? candidate : null,
       ),
     )
   ).filter(
@@ -41,12 +46,20 @@ export async function generateMetadata({
       candidate !== null,
   );
 
+  const canonicalLocale =
+    availableLocales.find((candidate) => candidate === locale) ??
+    routing.defaultLocale;
+
   const postPath = `/posts/${slug}`;
 
   return {
     title: post.metadata.title,
     description: post.metadata.summary ?? t("description"),
-    alternates: getLocalizedAlternates(locale, postPath, availableLocales),
+    alternates: getLocalizedAlternates(
+      canonicalLocale,
+      postPath,
+      availableLocales,
+    ),
     openGraph: {
       title: post.metadata.title,
       description: post.metadata.summary ?? t("description"),

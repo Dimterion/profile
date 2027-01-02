@@ -2,7 +2,11 @@ import path from "node:path";
 import { parse } from "yaml";
 import { routing } from "@/i18n/routing";
 import { XMLParser } from "fast-xml-parser";
-import { getMarkdownSlugs, readLocalizedMarkdown } from "./content-files";
+import {
+  getMarkdownSlugs,
+  hasLocalizedMarkdown,
+  readLocalizedMarkdown,
+} from "./content-files";
 
 export type LocalPostMetadata = {
   slug: string;
@@ -189,6 +193,17 @@ export async function getLocalPostBySlug(
   }
 
   return readPostFile(resolveLocale(locale), slug);
+}
+
+export async function hasPostInLocale(
+  locale: string,
+  slug: string,
+): Promise<boolean> {
+  if (!isValidSlug(slug)) {
+    return false;
+  }
+
+  return hasLocalizedMarkdown(postsDirectory, locale, slug);
 }
 
 export function parseMediumFeed(xml: string): MediumPost[] {
