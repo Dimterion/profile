@@ -7,7 +7,12 @@ import { Link } from "@/i18n/navigation";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getStories, getStoryBySlug, Story } from "@/lib/stories";
+import {
+  getStories,
+  getStoryBySlug,
+  hasStoryInLocale,
+  Story,
+} from "@/lib/stories";
 
 export const instant = false;
 
@@ -33,7 +38,7 @@ export async function generateMetadata({
   const availableLocales = (
     await Promise.all(
       routing.locales.map(async (candidate) =>
-        (await getStoryBySlug(candidate, slug)) ? candidate : null,
+        (await hasStoryInLocale(candidate, slug)) ? candidate : null,
       ),
     )
   ).filter(
@@ -41,12 +46,20 @@ export async function generateMetadata({
       candidate !== null,
   );
 
+  const canonicalLocale =
+    availableLocales.find((candidate) => candidate === locale) ??
+    routing.defaultLocale;
+
   const storyPath = `/stories/${slug}`;
 
   return {
     title: story.metadata.title,
     description: story.metadata.summary ?? t("description"),
-    alternates: getLocalizedAlternates(locale, storyPath, availableLocales),
+    alternates: getLocalizedAlternates(
+      canonicalLocale,
+      storyPath,
+      availableLocales,
+    ),
     openGraph: {
       title: story.metadata.title,
       description: story.metadata.summary ?? t("description"),
