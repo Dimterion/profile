@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProjectDetails } from "./project-details";
-import { getProjectBySlug, getProjects } from "@/lib/projects";
+import {
+  getProjectBySlug,
+  getProjects,
+  hasProjectInLocale,
+} from "@/lib/projects";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 
@@ -43,7 +47,7 @@ export async function generateMetadata({
   const availableLocales = (
     await Promise.all(
       routing.locales.map(async (candidate) =>
-        (await getProjectBySlug(candidate, slug)) ? candidate : null,
+        (await hasProjectInLocale(candidate, slug)) ? candidate : null,
       ),
     )
   ).filter(
@@ -51,10 +55,18 @@ export async function generateMetadata({
       candidate !== null,
   );
 
+  const canonicalLocale =
+    availableLocales.find((candidate) => candidate === locale) ??
+    routing.defaultLocale;
+
   return {
     title: project.title,
     description: project.summary,
-    alternates: getLocalizedAlternates(locale, projectPath, availableLocales),
+    alternates: getLocalizedAlternates(
+      canonicalLocale,
+      projectPath,
+      availableLocales,
+    ),
     openGraph: {
       title: project.title,
       description: project.summary,
